@@ -1,0 +1,1048 @@
+# **Course 1: CMPT 307 — Complete course analysis**
+
+Weeks 7–12 reviewed
+
+Assignments 1–4 reviewed
+
+Sample final and midterm reviewed
+
+**Course:** CMPT 307 — Data Structures and Algorithms\
+**Professor:** Heng Liu\
+**Final examination:** Thursday, December 10, 2026, 8:30–11:30 AM\
+**Exam length:** 3 hours\
+**Starting point:** Treat the student as having little to no working knowledge of the course material and needing to rebuild the concepts from the beginning.
+
+This analysis combines the course schedule, the final examination review, the sample final, the midterm material, Assignments 1–4, and the Week 7–12 lecture slides.
+
+The goal is to identify exactly what needs to be learned, what deserves the most time, how topics connect, and what a realistic preparation strategy should prioritize.
+
+## **1. Overall course structure and examination scope**
+
+CMPT 307 is fundamentally about designing, analyzing, applying, and proving the correctness of algorithms.
+
+The course teaches several major algorithm-design approaches:
+
+1. Graph search and graph algorithms.
+2. Greedy algorithms.
+3. Divide and conquer.
+4. Dynamic programming.
+5. Network flow and reductions.
+6. Computational complexity and NP-completeness.
+
+The official final review states that the exam is comprehensive, but places greater emphasis on material covered after the midterm.
+
+**Important exclusion:** Stable matching and Gale–Shapley are explicitly excluded from the final, despite appearing in the earlier course material and Assignment 1.
+
+### **Complete examinable topic inventory**
+
+| Course section            | Topics                                                                                                    | Final relevance |
+| ------------------------- | --------------------------------------------------------------------------------------------------------- | --------------- |
+| Algorithm analysis        | Big-O, Big-Ω, Big-Θ, growth rates, loop analysis, runtime proofs                                          | Cumulative      |
+| Graph foundations         | Directed/undirected graphs, paths, cycles, connectivity, BFS, DFS                                         | Cumulative      |
+| Advanced graph algorithms | Strongly connected components, topological sorting, cycle detection, bipartiteness                        | Cumulative      |
+| Greedy algorithms         | Greedy choice, interval scheduling, interval partitioning, minimizing lateness, correctness proofs        | Cumulative      |
+| Shortest paths            | Dijkstra, Bellman–Ford, BFS shortest paths                                                                | High            |
+| Minimum spanning trees    | Prim, Kruskal, Union-Find                                                                                 | Cumulative      |
+| Divide and conquer        | Mergesort, counting inversions, recurrences, recursion trees, Master theorem, matrix multiplication       | High            |
+| Dynamic programming       | Optimal substructure, overlapping subproblems, weighted interval scheduling, knapsack, sequence alignment | Very high       |
+| Network flow              | Flow networks, maximum flow, minimum cuts, residual graphs, Ford–Fulkerson, augmenting paths              | Very high       |
+| Network-flow reductions   | Matching, disjoint paths, circulations, supplies and demands, lower bounds, scheduling and applications   | Very high       |
+| Intractability            | Decision problems, P, NP, certificates, polynomial-time reductions, NP-hardness and NP-completeness       | Very high       |
+
+Sources: Week 7–12 lecture materials and the earlier assignment solutions.&#x20;
+
+Pasted text(10).txt
+
+Pasted text (2)(3).txt
+
+Pasted text (3)(2).txt
+
+Pasted text (4)(3).txt
+
+Pasted text (5)(2).txt
+
+Pasted text (6)(2).txt
+
+Pasted text (7)(3).txt
+
+Pasted text (8)(2).txt
+
+
+
+## **2. Actual final-exam format and expected question types**
+
+The official sample final contains nine questions worth 100 marks, with a three-hour time limit. The final review says the posted sample follows the same general format and order.
+
+| Question  | Topic                  | Marks   | What you must be able to do                                               |
+| --------- | ---------------------- | ------- | ------------------------------------------------------------------------- |
+| Q1        | True/False             | 10      | Recognize whether algorithmic statements and properties are correct       |
+| Q2        | Short answers          | 10      | Explain concepts concisely and accurately                                 |
+| Q3        | Divide and conquer     | 12      | Set up and solve recurrences using the Master theorem and recursion trees |
+| Q4        | Shortest paths         | 12      | Trace BFS, Dijkstra and Bellman–Ford                                      |
+| Q5        | Dynamic programming    | 12      | Design and explain a dynamic-programming solution                         |
+| Q6        | Ford–Fulkerson         | 10      | Construct residual graphs and augment flow                                |
+| Q7        | Network-flow reduction | 12      | Model an unfamiliar problem as a flow network                             |
+| Q8        | NP-completeness        | 12      | Formulate a decision problem, show membership in NP and prove NP-hardness |
+| Q9        | Algorithm design       | 10      | Develop an efficient algorithm, justify correctness and analyze runtime   |
+| **Total** |                        | **100** |                                                                           |
+
+### **What this means for preparation**
+
+The sample allocates:
+
+- 12 marks to divide and conquer.
+- 12 marks to shortest paths.
+- 12 marks to dynamic programming.
+- 10 marks to Ford–Fulkerson.
+- 12 marks to network-flow reductions.
+- 12 marks to NP-completeness.
+- 10 marks to general algorithm design.
+- 20 marks to true/false and short-answer questions.
+
+The most important conclusion is that the final is not simply a memorization exam. Most of the substantial questions require you to work through an algorithm, construct a solution, or justify why your approach is correct.
+
+The student should practise writing complete solutions, not just recognizing definitions.
+
+**Exam-writing expectations from the sample:**
+
+- Q1 does not require justification.
+- Q2 expects short answers, usually only a few words.
+- Q3–Q9 require explanations and justification.
+- You can cite results from lectures or the textbook by name or number.
+- Lecture algorithms can be used as subroutines.
+- A clear description of an algorithm is sufficient; code is not necessarily required.
+
+## **3. Detailed topic analysis and difficulty**
+
+The following difficulty ratings are estimates for a student rebuilding the course from the beginning. They reflect conceptual difficulty, the amount of practice needed, and the complexity of exam-style applications.
+
+### **A. Algorithm analysis and graph foundations**
+
+Foundational material
+
+| Topic                         | What must be learned                                   | Difficulty  |
+| ----------------------------- | ------------------------------------------------------ | ----------- |
+| Asymptotic notation           | Big-O, Big-Ω, Big-Θ, comparing growth rates            | Medium      |
+| Runtime analysis              | Counting operations, nested loops, summations          | Medium      |
+| Correctness proofs            | Proving an algorithm always produces the right answer  | Hard        |
+| BFS                           | Traversal, layers, shortest paths in unweighted graphs | Medium      |
+| DFS                           | Traversal and graph exploration                        | Medium      |
+| Strongly connected components | Finding groups of mutually reachable vertices          | Medium–Hard |
+| Topological sorting           | Ordering vertices in a DAG                             | Medium      |
+| Cycle detection               | Detecting and extracting directed cycles               | Medium–Hard |
+| Bipartiteness                 | Two-colouring a graph using BFS                        | Medium      |
+
+**Assignment evidence:**
+
+Assignment 1 covers asymptotic growth, nested-loop analysis, algorithm design, and a BFS-based graph proof. Assignment 2 covers strongly connected components, topological sorting, and extracting a directed cycle.
+
+These topics establish the foundations needed for later graph algorithms and algorithm proofs.&#x20;
+
+Pasted text (2)(2).txt
+
+Pasted text (3).txt
+
+
+
+**Study requirements:**
+
+- Understand the difference between O, Ω and Θ.
+- Be able to calculate loop counts rather than simply count the number of nested loops.
+- Trace BFS layer by layer.
+- Understand what makes a graph strongly connected.
+- Be able to perform topological sorting and explain what it means when the algorithm stops before removing every vertex.
+- Understand the difference between directed and undirected graph properties.
+
+### **B. Greedy algorithms and graph optimization**
+
+Proof-heavy material
+
+| Topic                 | What must be learned                                       | Difficulty  |
+| --------------------- | ---------------------------------------------------------- | ----------- |
+| Greedy paradigm       | Making a locally optimal choice                            | Medium      |
+| Interval scheduling   | Choosing the maximum number of compatible intervals        | Medium      |
+| Interval partitioning | Assigning intervals to resources                           | Medium–Hard |
+| Minimizing lateness   | Ordering jobs to minimize maximum lateness                 | Medium      |
+| Greedy correctness    | Exchange arguments and greedy-stays-ahead proofs           | Hard        |
+| Dijkstra              | Single-source shortest paths with nonnegative edge weights | Medium–Hard |
+| Prim                  | Minimum spanning tree construction                         | Medium      |
+| Kruskal               | Minimum spanning tree construction                         | Medium      |
+| Union-Find            | MakeUnionFind, Find, Union, union by size                  | Medium      |
+
+**Assignment evidence:**
+
+Assignment 2 is especially important here. It requires you to:
+
+- Design a greedy algorithm for jobs that repeat every day.
+- Prove a scheduling algorithm correct.
+- Use an exchange argument to establish an optimal ordering.
+- Trace Dijkstra using a table.
+- Trace Prim using a table.
+- Work with strongly connected components and topological sorting.
+
+Assignment 3 also requires a detailed Kruskal and Union-Find trace.&#x20;
+
+Pasted text (3).txt
+
+Pasted text (4).txt
+
+
+
+**Study requirements:**
+
+You should be able to distinguish between algorithms that look similar but solve different problems.
+
+For example:
+
+- Dijkstra minimizes total path length.
+- Prim builds a minimum-cost spanning tree.
+- Kruskal builds a minimum-cost spanning tree by considering edges in increasing order.
+- BFS finds shortest paths in an unweighted graph.
+
+A particularly important skill is tracing Dijkstra and Prim using the lecture-style tables. You should be able to show which vertex is added at each iteration and how the remaining keys change.
+
+Greedy correctness proofs also deserve attention. It is not enough to say that a greedy choice seems reasonable. You need to explain why an optimal solution can be transformed to include that choice.
+
+### **C. Divide and conquer**
+
+Directly represented on sample final
+
+This is a major post-midterm topic.
+
+The Week 7 and Week 8 lectures cover the divide-and-conquer paradigm, mergesort, counting inversions, recurrence solving, the Master theorem and matrix multiplication.
+
+The core idea is to:
+
+1. Divide a problem into smaller instances.
+2. Solve the smaller instances recursively.
+3. Combine their solutions.
+
+
+
+Pasted text(10).txt
+
+Pasted text (2)(3).txt
+
+
+
+| Topic                       | What must be learned                                                             | Difficulty  |
+| --------------------------- | -------------------------------------------------------------------------------- | ----------- |
+| Divide-and-conquer paradigm | Divide, conquer, combine                                                         | Easy–Medium |
+| Mergesort                   | Recursive sorting and merging                                                    | Medium      |
+| Merge procedure             | Combining two sorted lists                                                       | Medium      |
+| Counting inversions         | Counting out-of-order pairs efficiently                                          | Medium–Hard |
+| Recurrence formulation      | Translating recursive algorithms into equations                                  | Hard        |
+| Recursion trees             | Calculating work at each level                                                   | Hard        |
+| Master theorem              | Identifying a, b and k and comparing a with \\(b^k\\)                            | Hard        |
+| Substitution method         | Guessing and proving recurrence bounds                                           | Hard        |
+| Matrix multiplication       | Standard recursive multiplication and improved divide-and-conquer multiplication | Hard        |
+
+**Most important exam skill: recurrence solving.**
+
+The sample final directly tests writing a recurrence and solving it. It also requires a recursion-tree calculation for a recurrence involving two different subproblem sizes.
+
+You need to be able to:
+
+- Identify the number of recursive calls.
+- Determine the size of each recursive subproblem.
+- Calculate the non-recursive work.
+- Write the recurrence.
+- Identify whether the Master theorem applies.
+- Solve recurrences with the Master theorem when applicable.
+- Use a recursion tree when the recurrence does not fit the Master theorem.
+- Sum the work across recursion-tree levels.
+
+The Week 8 lecture explicitly includes examples where the Master theorem cannot directly solve the recurrence, including a recurrence with \\(n\log n\\) non-recursive work. That means you should not assume every recurrence can be solved by mechanically applying the theorem.&#x20;
+
+Pasted text (2)(3).txt
+
+
+
+**Priority:** Very high. This topic has a dedicated 12-mark sample question and is also useful for runtime analysis in other questions.
+
+### **D. Dynamic programming**
+
+Very high priority
+
+Dynamic programming is one of the most important and potentially challenging topics in this course.
+
+The lectures cover:
+
+- Optimal substructure.
+- Overlapping subproblems.
+- Weighted interval scheduling.
+- 0–1 knapsack.
+- Sequence alignment.
+- Shortest paths with negative edges using Bellman–Ford.
+
+The lecture explains that dynamic programming solves repeated smaller subproblems once and stores their results in a table.&#x20;
+
+Pasted text (3)(2).txt
+
+Pasted text (4)(3).txt
+
+
+
+| Topic                        | What must be learned                                         | Difficulty |
+| ---------------------------- | ------------------------------------------------------------ | ---------- |
+| Dynamic-programming paradigm | Why and when to use DP                                       | Medium     |
+| Optimal substructure         | How an optimal solution depends on smaller optimal solutions | Hard       |
+| Overlapping subproblems      | Recognizing repeated subproblems                             | Medium     |
+| Six-step template            | Structuring a complete DP answer                             | Hard       |
+| Weighted interval scheduling | Defining OPT, finding p(j), recurrence and traceback         | Hard       |
+| 0–1 knapsack                 | Two-dimensional DP table and item selection                  | Hard       |
+| Unbounded knapsack           | Allowing repeated use of items                               | Hard       |
+| Sequence alignment           | Prefix-based subproblems and alignment costs                 | Very hard  |
+| Bellman–Ford                 | Shortest paths with negative edges                           | Hard       |
+| DP solution recovery         | Reconstructing the actual optimal solution                   | Hard       |
+
+**The six-step DP method is essential.**
+
+The lectures explicitly require dynamic-programming answers to follow these six steps:
+
+1. **Subproblem:** Explain what OPT means in plain English and identify the final answer.
+2. **Recurrence:** Express the problem in terms of smaller subproblems.
+3. **Correctness:** Explain why the recurrence produces the optimal result.
+4. **Base cases:** Identify the smallest subproblems.
+5. **Algorithm:** Explain the table-filling order, where the answer is, and how to reconstruct the solution.
+6. **Running time:** Count the number of entries and the work per entry, including any additional work.
+
+This structure appears throughout the lecture and Assignment 3.&#x20;
+
+Pasted text (3)(2).txt
+
+Pasted text (4).txt
+
+
+
+**Specific skills to practise:**
+
+- Weighted interval scheduling: understand the predecessor function \\(p(j)\\) and the choice between taking and skipping a job.
+- Knapsack: understand why the subproblem needs both an item index and a remaining capacity.
+- Sequence alignment: understand the three possible actions involving the last characters of the two strings.
+- Bellman–Ford: understand how negative edges are handled and why a negative cycle matters.
+- Solution recovery: learn how to reconstruct which jobs, items or character alignments were selected.
+
+**Most important warning:** A DP answer that only gives a recurrence is incomplete. You need to explain why it is correct, specify base cases, describe the fill order, and show how to recover the solution.
+
+### **E. Network flow**
+
+Highest-priority topic
+
+Network flow is a major component of Weeks 10–12 and occupies two questions in the sample final.
+
+The lectures cover maximum flow, minimum cuts, Ford–Fulkerson, residual graphs, the max-flow min-cut theorem, and reductions from other problems into flow networks.
+
+
+
+Pasted text (5)(2).txt
+
+Pasted text (6)(2).txt
+
+Pasted text (7)(3).txt
+
+
+
+| Topic                    | What must be learned                                       | Difficulty  |
+| ------------------------ | ---------------------------------------------------------- | ----------- |
+| Flow networks            | Directed graph, source, sink and capacities                | Medium      |
+| Flow constraints         | Capacity constraints and flow conservation                 | Medium      |
+| Flow value               | Calculating the total flow leaving the source              | Medium      |
+| Maximum flow             | Finding the greatest possible flow                         | Hard        |
+| Minimum cut              | Separating source from sink and calculating cut capacity   | Hard        |
+| Residual graphs          | Forward and backward edges                                 | Very hard   |
+| Augmenting paths         | Finding paths and calculating bottlenecks                  | Hard        |
+| Ford–Fulkerson           | Repeatedly augmenting and updating the residual graph      | Very hard   |
+| Max-flow min-cut theorem | Understanding why a completed flow is optimal              | Hard        |
+| Integrality              | Understanding integer-valued flows with integer capacities | Medium–Hard |
+
+**Residual graphs and Ford–Fulkerson require substantial practice.**
+
+You must understand two kinds of residual edges:
+
+- **Forward edge:** how much additional flow can be sent.
+- **Backward edge:** how much existing flow can be undone.
+
+For an original edge \\(e\\):
+
+\\[ c_f(e)=c(e)-f(e) \\]
+
+For its reverse edge:
+
+\\[ c_f(e^{\mathrm{rev}})=f(e) \\]
+
+Each augmentation requires:
+
+1. Constructing the current residual graph.
+2. Finding a path from \\(s\\) to \\(t\\).
+3. Identifying the bottleneck capacity.
+4. Augmenting by that amount.
+5. Updating forward and reverse residual capacities.
+6. Repeating until no augmenting path exists.
+
+The Week 11 lecture explicitly demonstrates why backward edges matter: a greedy approach can get stuck even though the current flow is not maximum. Ford–Fulkerson can use backward edges to undo earlier choices and find a better flow.&#x20;
+
+Pasted text (6)(2).txt
+
+
+
+**You should practise this by hand**, not merely read the algorithm. The sample final gives Ford–Fulkerson a dedicated 10-mark question.
+
+### **F. Network-flow reductions and applications**
+
+Very high priority
+
+This material is especially important because the sample final includes a 12-mark network-flow application question, and Assignment 4 contains two related problems.
+
+The lecture's general approach is:
+
+1. Convert the original problem into a flow network.
+2. Run a maximum-flow or minimum-cut algorithm.
+3. Interpret the result in terms of the original problem.
+
+The proof generally needs to establish that solutions of the original problem correspond to suitable flows or cuts, and vice versa.&#x20;
+
+Pasted text (7)(3).txt
+
+
+
+| Application                   | What must be learned                                             | Difficulty  |
+| ----------------------------- | ---------------------------------------------------------------- | ----------- |
+| Bipartite matching            | Converting matching into maximum flow                            | Medium–Hard |
+| Disjoint paths                | Modelling path constraints using flow                            | Hard        |
+| Multiple sources and sinks    | Adding a super-source and super-sink                             | Medium      |
+| Circulation                   | Modelling supplies and demands                                   | Hard        |
+| Circulation with lower bounds | Transforming lower-bound constraints                             | Very hard   |
+| Scheduling applications       | Representing allocation constraints as a network                 | Hard        |
+| Project selection             | Using minimum cut to select profitable projects                  | Hard        |
+| Other reductions              | Recognizing how to transform a real-world problem into a network | Very hard   |
+
+**Assignment 4 makes this material particularly relevant.**
+
+The blood-compatibility problem asks whether available blood units can satisfy all patient demands.
+
+You must be able to:
+
+- Create separate supply and demand nodes.
+- Assign supply and demand values to nodes.
+- Draw directed compatibility edges.
+- Add a source and sink.
+- Assign capacities to the source and sink edges.
+- Determine what maximum-flow value means that all demands have been satisfied.
+
+The assignment's intended success condition is that the maximum flow equals the total demand, which is 22 units.
+
+**Important correction to the supplied Assignment 4 solution:** The Week 12 lecture defines \\(d(v)<0\\) as a supply node and \\(d(v)>0\\) as a demand node. The solution you pasted reverses these signs. Under the lecture's convention, the blood-supply nodes should have demands of \\(-9,-7,-4,-2\\), while the patient nodes should have \\(+6,+9,+3,+4\\). The source/sink construction then follows the lecture's convention. Learn the lecture's sign convention for the exam.&#x20;
+
+Pasted text (7)(3).txt
+
+
+
+### **G. Intractability, P, NP and NP-completeness**
+
+Very high priority
+
+This is the final major topic in the course and appears directly in the sample final as a 12-mark question.
+
+The Week 12 lecture covers:
+
+- Decision problems.
+- Polynomial-time algorithms.
+- P and NP.
+- Certificates and verification.
+- Polynomial-time reductions.
+- NP-hardness.
+- NP-completeness.
+- Proving NP-completeness using 3-SAT and 3-colouring.
+
+Pasted text (8)(2).txt
+
+| Topic                 | What must be learned                                                 | Difficulty |
+| --------------------- | -------------------------------------------------------------------- | ---------- |
+| Decision problems     | Formulating problems as yes/no questions                             | Medium     |
+| Polynomial time       | Understanding what efficient means                                   | Medium     |
+| Class P               | Problems solvable in polynomial time                                 | Medium     |
+| Class NP              | Problems whose proposed solutions can be verified in polynomial time | Hard       |
+| Certificates          | What constitutes evidence of a yes-instance                          | Medium     |
+| NP-hardness           | Showing a problem is at least as hard as an NP-complete problem      | Hard       |
+| NP-completeness       | Showing both membership in NP and NP-hardness                        | Very hard  |
+| Polynomial reductions | Constructing transformations between problems                        | Very hard  |
+| Reduction direction   | Understanding which direction establishes hardness                   | Very hard  |
+| 3-SAT and 3-colouring | Using established NP-complete problems as starting points            | Hard       |
+
+**The most important concept is reduction direction.**
+
+To prove that a new problem \\(X\\) is NP-complete, you need:
+
+1. Show that \\(X\in NP\\).
+2. Show that \\(X\\) is NP-hard.
+
+A standard way to establish NP-hardness is to reduce a known NP-complete problem to \\(X\\):
+
+\\[ 3\text{-SAT}\leq_P X \\]
+
+The reverse direction,
+
+\\[ X\leq_P 3\text{-SAT}, \\]
+
+does not establish that \\(X\\) is NP-hard.
+
+This exact distinction appears in Assignment 4.
+
+**Assignment 4 also requires you to prove:**
+
+\\[ 3\text{-Colour}\leq_P4\text{-Colour} \\]
+
+The construction adds one new vertex connected to every original vertex. This demonstrates a typical reduction proof: describe the construction, prove both directions of the equivalence, and establish that the construction takes polynomial time.
+
+You should be able to reproduce that reasoning and apply the same general structure to unfamiliar problems.
+
+## **4. Assignment-by-assignment analysis**
+
+Assignments are valuable because they reveal what the professor expects students to do with the lecture concepts, rather than merely what definitions they should memorize.
+
+### **Assignment 1 — Foundations and graph reasoning**
+
+**Main topics:**
+
+- Asymptotic growth rates.
+- Big-O reasoning and counterexamples.
+- Nested-loop runtime analysis.
+- Algorithm design.
+- Stable matching.
+- BFS and graph-based correctness arguments.
+
+**Important exam skills:**
+
+- Proving or disproving asymptotic statements.
+- Finding tight runtime bounds.
+- Constructing counterexamples.
+- Writing a logical correctness proof.
+
+Stable matching itself is excluded from the final, but the general proof and algorithm-analysis skills remain useful.
+
+### **Assignment 2 — Graph algorithms and greedy algorithms**
+
+**Main topics:**
+
+- Strongly connected components.
+- Topological sorting.
+- Directed-cycle extraction.
+- Greedy scheduling.
+- Exchange arguments.
+- Dijkstra.
+- Prim.
+- Time-dependent shortest paths.
+
+**Important exam skills:**
+
+- Tracing graph algorithms using tables.
+- Understanding how graph properties change after adding edges.
+- Designing a greedy algorithm for a new problem.
+- Explaining why a greedy strategy is optimal.
+- Distinguishing shortest-path problems from minimum-spanning-tree problems.
+
+### **Assignment 3 — Minimum spanning trees, divide and conquer and dynamic programming**
+
+**Main topics:**
+
+- Kruskal's algorithm.
+- Union-Find forests.
+- Recurrences and the Master theorem.
+- Recursive polynomial multiplication.
+- Weighted independent sets on a path.
+- 0–1 knapsack.
+- Unbounded knapsack.
+- Bellman–Ford.
+
+**Important exam skills:**
+
+- Performing Union-Find operations and drawing the final forest.
+- Setting up and solving recurrences.
+- Applying the six-step DP template.
+- Filling a DP table.
+- Reconstructing an optimal solution.
+- Handling shortest paths with negative edge weights.
+
+### **Assignment 4 — Network flow and NP-completeness**
+
+**Main topics:**
+
+- Ford–Fulkerson and residual graphs.
+- Circulation with supplies and demands.
+- Reducing circulation to maximum flow.
+- 3-colouring to 4-colouring.
+- Correct and incorrect reduction directions.
+
+**Important exam skills:**
+
+- Updating residual graphs after augmentations.
+- Using reverse edges correctly.
+- Identifying when maximum flow has been reached.
+- Constructing flow networks from real-world constraints.
+- Proving a reduction in both directions.
+- Recognizing an invalid NP-completeness argument.
+
+**Overall assignment pattern:** Each assignment progressively moves from tracing existing algorithms toward designing algorithms and proving that they work. The later assignments are particularly close to the skills required on the final.&#x20;
+
+Pasted text (2)(2).txt
+
+Pasted text (3).txt
+
+Pasted text (4).txt
+
+
+
+## **5. Assignment 4: important solution checks**
+
+There are two details in the supplied Assignment 4 solution worth correcting before using it as a study reference.
+
+**1. Blood-circulation node signs**
+
+As noted above, the lecture convention is:
+
+- Supply node: negative \\(d(v)\\).
+- Demand node: positive \\(d(v)\\).
+
+The supplied solution reverses those signs. Use the lecture convention.
+
+**2. Ford–Fulkerson residual graph**
+
+In the supplied Iteration 2 residual graph, the reverse edge \\(g\rightarrow b\\) is listed as having capacity 0 and being omitted. But the chosen augmenting path sends 2 units along \\(b\rightarrow g\\).
+
+Therefore, the reverse edge must have residual capacity:
+
+\\[ c_f(g,b)=f(b,g)=2. \\]
+
+The supplied Iteration 3 list correctly includes \\(g\rightarrow b:2\\), so the Iteration 2 entry is inconsistent.
+
+These details matter because the exam may assess whether you understand how residual capacities change, rather than whether you can simply copy a worked solution.
+
+The other two Assignment 4 solutions demonstrate the expected reduction-proof structure:
+
+- The 3-colouring to 4-colouring construction adds a universal vertex and proves both directions.
+- The NP-completeness question tests whether you understand that the reduction must go from the known NP-complete problem to the new problem.
+
+## **6. Midterm analysis and cumulative material**
+
+The midterm provides additional evidence about the professor's question style.
+
+Its main topics included:
+
+- Gale–Shapley and stable matching.
+- Asymptotic bounds.
+- Topological sorting and directed cycles.
+- BFS and graph connectivity.
+- Greedy coin changing.
+- Shortest-path edge-weight changes.
+- Interval scheduling.
+- Runtime analysis of a graph algorithm.
+- BFS shortest-path counting.
+- Prim's algorithm.
+- Greedy truck loading and greedy-stays-ahead proofs.
+
+The midterm used five questions worth 20 marks each.
+
+### **What should carry forward to the final?**
+
+Although the final emphasizes post-midterm topics, earlier material should not be ignored.
+
+The sample final directly includes BFS and Dijkstra, while the true/false and short-answer questions can test foundational concepts.
+
+I recommend retaining the following earlier topics:
+
+| Earlier topic       | Why it matters                                        |
+| ------------------- | ----------------------------------------------------- |
+| Big-O, Ω and Θ      | Runtime analysis and conceptual questions             |
+| Loop analysis       | Understanding algorithm efficiency                    |
+| BFS                 | Directly appears in the sample final                  |
+| Dijkstra            | Directly appears in the sample final                  |
+| Graph terminology   | Useful for reductions and graph questions             |
+| Greedy correctness  | General algorithm-design reasoning                    |
+| Prim and Kruskal    | Foundational graph optimization                       |
+| Union-Find          | Assignment practice and graph algorithm understanding |
+| Topological sorting | Directed graph properties                             |
+| Stable matching     | Excluded from final; do not prioritize                |
+
+The goal is to preserve the useful foundations without spending too much time revisiting material that is unlikely to receive substantial final-exam coverage.
+
+## **7. Highest-priority topics ranked**
+
+Combining the official review, sample final, assignments, and lecture content, this is the recommended priority order.
+
+## **Priority 1 — Must master**
+
+Highest priority
+
+These topics have direct sample-final coverage and require substantial independent problem-solving.
+
+1. Dynamic programming and the six-step method.
+2. Ford–Fulkerson and residual graphs.
+3. Network-flow reductions and circulation.
+4. NP-completeness and reduction direction.
+5. Recurrences, recursion trees and the Master theorem.
+6. Dijkstra and Bellman–Ford.
+   ## **Priority 2 — Must understand and practise**
+   High priority
+7. BFS and graph traversal.
+8. Greedy algorithms and correctness proofs.
+9. Prim and Kruskal.
+10. Union-Find.
+11. Strongly connected components.
+12. Topological sorting and cycle detection.
+13. Runtime analysis.
+    ## **Priority 3 — Review and recognize**
+    Supporting priority
+14. Basic algorithm definitions.
+15. Graph terminology.
+16. Differences between algorithm paradigms.
+17. P, NP and polynomial-time terminology.
+18. Basic divide-and-conquer and dynamic-programming concepts.
+19. Earlier examples and conceptual true/false questions.
+
+    **Exclude from dedicated final preparation:** Stable matching and Gale–Shapley.
+
+## **8. Knowledge gaps and likely challenges**
+
+Given the starting assumption that the student is rebuilding the course from the beginning, these are the areas most likely to cause difficulty.
+
+| Potential knowledge gap                       | Why it is a problem                                        | How preparation should address it                            |
+| --------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------ |
+| Weak runtime-analysis foundations             | Makes recurrence and complexity questions harder           | Relearn asymptotic notation and summations first             |
+| Difficulty tracing graph algorithms           | Leads to incorrect tables and paths                        | Work through small graphs manually                           |
+| Not understanding greedy correctness          | Makes new greedy problems difficult                        | Practise exchange arguments and counterexamples              |
+| Confusion about recurrence structure          | Causes incorrect Master theorem applications               | Identify recursive calls and combine costs separately        |
+| Not knowing how to define DP subproblems      | Makes the entire DP solution difficult                     | Practise writing OPT in plain English                        |
+| Difficulty constructing DP recurrences        | Leads to incorrect answers even with a correct table       | Practise identifying the final decision or last step         |
+| Forgetting solution reconstruction            | Produces incomplete DP answers                             | Practise traceback                                           |
+| Confusing forward and backward residual edges | Causes incorrect Ford–Fulkerson updates                    | Manually update residual graphs after each augmentation      |
+| Not understanding reductions                  | Makes network-flow and NP-completeness questions difficult | Practise mapping original constraints into a new graph       |
+| Confusing reduction directions                | Can invalidate an NP-hardness proof                        | Memorize and understand the direction, not just the notation |
+| Weak proof-writing skills                     | Can lose marks even when the algorithm is correct          | Practise concise correctness arguments                       |
+
+### **The three biggest risks**
+
+**1. Dynamic programming**
+
+This is probably the most conceptually demanding topic because it requires you to invent the right subproblem and recurrence, rather than simply execute a known algorithm.
+
+**2. Network flow**
+
+The residual graph is difficult because the graph changes after every augmentation. Students must understand how forward and reverse edges interact.
+
+**3. NP-completeness**
+
+The terminology is initially abstract, and a single incorrect reduction direction can invalidate an entire proof.
+
+These three areas should receive the most teaching time and practice.
+
+## **9. Estimated study time**
+
+These are my planning estimates for rebuilding the material from a low-knowledge starting point. They are not official course estimates.
+
+| Study area                                | Estimated focused hours |
+| ----------------------------------------- | ----------------------- |
+| Asymptotic analysis and graph foundations | 3–4                     |
+| Greedy algorithms and graph algorithms    | 4–5                     |
+| Divide and conquer and recurrences        | 4–5                     |
+| Dynamic programming                       | 5–6                     |
+| Network flow and Ford–Fulkerson           | 4–5                     |
+| Network-flow reductions and circulation   | 3–4                     |
+| P, NP and NP-completeness                 | 3–4                     |
+| Mixed exam practice and final review      | 4–5                     |
+| **Total**                                 | **30–38 hours**         |
+
+**How to interpret this estimate**
+
+- Around 30 hours is a highly focused preparation target.
+- Around 38 hours allows more time for examples, independent practice and correcting mistakes.
+- This assumes focused work rather than simply watching lectures or reading notes.
+- If time is insufficient, prioritize the sample-final topics and the foundations they depend on.
+
+I would not recommend allocating equal time to every chapter. The final's structure makes that inefficient.
+
+## **10. Recommended learning sequence**
+
+The order below is designed to minimize confusion by teaching prerequisites before dependent topics.
+
+| Order | Learning block                             | Main outcome                                          |
+| ----- | ------------------------------------------ | ----------------------------------------------------- |
+| 1     | Big-O, Θ, runtime analysis                 | Understand how to analyze algorithms                  |
+| 2     | Graph foundations, BFS and DFS             | Understand graph traversal                            |
+| 3     | Dijkstra, Bellman–Ford and MSTs            | Trace shortest-path and spanning-tree algorithms      |
+| 4     | Greedy algorithms                          | Understand algorithm design and correctness arguments |
+| 5     | Divide and conquer                         | Understand recursion and algorithm decomposition      |
+| 6     | Recurrences and Master theorem             | Solve recursive runtime problems                      |
+| 7     | Dynamic programming foundations            | Understand subproblems and optimal substructure       |
+| 8     | Weighted intervals, knapsack and alignment | Build and solve DP tables                             |
+| 9     | Network-flow foundations                   | Understand flows, capacities and cuts                 |
+| 10    | Ford–Fulkerson                             | Construct residual graphs and augment paths           |
+| 11    | Network-flow reductions                    | Model applications and circulation problems           |
+| 12    | P, NP and NP-completeness                  | Prove membership and hardness                         |
+| 13    | Sample-final practice                      | Apply everything under exam conditions                |
+
+**One important adjustment:** Network flow and NP-completeness should not be postponed until the very end. They are heavily represented on the sample and should receive meaningful practice before the final review stage.
+
+## **11. How the student should practise**
+
+A study plan should not consist entirely of reading slides. For this course, practice needs to be active.
+
+For each topic, the ideal cycle is:
+
+1. Learn the concept from the beginning.
+2. Work through one simple lecture example.
+3. Follow a more complicated worked example.
+4. Attempt an assignment-style question independently.
+5. Check the solution and identify mistakes.
+6. Attempt a new question without looking at the solution.
+7. Record whether the topic can be solved independently.
+
+The student should especially practise:
+
+- Drawing BFS and Dijkstra tables.
+- Solving recurrences without relying on memorized answers.
+- Writing all six steps of a DP solution.
+- Updating residual graphs accurately.
+- Constructing a circulation or flow network from a written scenario.
+- Writing NP-completeness proofs with the correct reduction direction.
+- Giving correctness and runtime arguments in a concise exam-ready format.
+
+### **How to use the sample final**
+
+The sample final should be treated as the main diagnostic tool and final practice exam.
+
+A useful approach is:
+
+- First, attempt individual questions after learning their respective topics.
+- Later, attempt the entire exam under timed conditions.
+- Mark each question as independently solved, partially solved, or unable to solve.
+- Revisit the topics responsible for lost marks.
+- Complete a final timed attempt after targeted review.
+
+Do not spend all the available preparation time repeatedly attempting the sample without learning the underlying concepts.
+
+## **12. Final assessment of CMPT 307**
+
+# **Overall course assessment**
+
+My assessment based on the available course materials
+
+**Material volume**
+
+Very high
+
+The course contains several distinct algorithmic paradigms, each with its own concepts, procedures and proof techniques.
+
+**Conceptual difficulty**
+
+High
+
+Dynamic programming, network flow and NP-completeness are particularly challenging when starting from scratch.
+
+**Practice requirement**
+
+Very high
+
+Many questions require manually tracing algorithms or independently constructing solutions.
+
+**Post-midterm importance**
+
+Very high
+
+The official review explicitly gives greater emphasis to post-midterm material.
+
+**Best preparation approach**
+
+Prioritized practice
+
+Learn foundations quickly, spend substantial time on the major post-midterm topics, and finish with timed exam practice.
+
+**My overall conclusion:** CMPT 307 needs to be treated as a major study priority. It is not realistic to prepare effectively by memorizing definitions or skimming all the lecture slides. The student needs to learn how to solve problems independently, particularly in dynamic programming, network flow, divide and conquer, and NP-completeness.
+
+The highest-value preparation is to build enough understanding to solve unfamiliar questions using the techniques taught in lectures.
+
+## **13. Ready-to-use CMPT 307 section for the eventual AI prompt**
+
+The following is a consolidated version that can be copied into the larger prompt when we have finished analyzing all three courses.
+
+## Course 1: CMPT 307 — Data Structures and Algorithms
+
+**Professor:** Heng Liu\
+**Final:** Thursday, December 10, 2026, 8:30–11:30 AM\
+**Exam length:** 3 hours\
+**Starting knowledge:** Assume I need to rebuild the course from the beginning.
+
+### Course scope
+
+The course covers algorithm analysis, graph algorithms, greedy algorithms, divide and conquer, dynamic programming, network flow, and computational complexity.
+
+The final is comprehensive but gives greater emphasis to post-midterm material. Stable matching and Gale–Shapley are explicitly excluded from the final.
+
+### Final examination format
+
+The sample final contains nine questions worth 100 marks:
+
+1. True/False — 10 marks.
+2. Short answers — 10 marks.
+3. Divide-and-conquer recurrences — 12 marks.
+4. Shortest paths: BFS, Dijkstra and Bellman–Ford — 12 marks.
+5. Dynamic programming — 12 marks.
+6. Ford–Fulkerson — 10 marks.
+7. Network-flow reduction — 12 marks.
+8. NP-completeness — 12 marks.
+9. Design an efficient algorithm — 10 marks.
+
+The exam is three hours. Q1 requires no justification; Q2 expects concise answers; Q3–Q9 require explanations and justification. Lecture algorithms can be cited by name or used as subroutines.
+
+### Complete examinable topics
+
+**Foundations and graph algorithms**
+
+- Big-O, Big-Ω, Big-Θ and asymptotic growth.
+- Loop analysis, summations and runtime proofs.
+- Correctness arguments and counterexamples.
+- BFS, DFS, graph layers and shortest paths.
+- Strongly connected components.
+- Topological sorting and directed-cycle detection.
+- Bipartiteness and graph colouring.
+- Dijkstra's algorithm.
+- Prim and Kruskal.
+- Union-Find, MakeUnionFind, Find and Union.
+
+**Greedy algorithms**
+
+- Greedy design paradigm.
+- Interval scheduling and interval partitioning.
+- Minimizing lateness and scheduling.
+- Greedy correctness proofs.
+- Exchange arguments and greedy-stays-ahead arguments.
+
+**Divide and conquer**
+
+- Divide-and-conquer paradigm.
+- Mergesort and merging.
+- Counting inversions.
+- Recurrence formulation.
+- Recursion trees and summations.
+- Master theorem, including when it cannot be applied.
+- Substitution method.
+- Matrix multiplication and improved recursive multiplication.
+
+**Dynamic programming**
+
+- Optimal substructure and overlapping subproblems.
+- Six-step DP solution template.
+- Weighted interval scheduling.
+- 0–1 knapsack and unbounded knapsack.
+- Sequence alignment.
+- Bellman–Ford and shortest paths with negative edges.
+- DP table construction and solution reconstruction.
+
+The six required steps are: (1) define the subproblem, (2) give the recurrence, (3) justify correctness, (4) state base cases, (5) explain table-filling order, answer location and solution recovery, and (6) analyze running time.
+
+**Network flow**
+
+- Flow networks, sources, sinks and capacities.
+- Capacity constraints and flow conservation.
+- Flow value.
+- Maximum flow and minimum cuts.
+- Residual graphs, forward edges and backward/undo edges.
+- Augmenting paths and bottlenecks.
+- Ford–Fulkerson.
+- Max-flow min-cut theorem.
+- Integrality.
+- Bipartite matching and disjoint paths.
+- Multiple sources and sinks.
+- Circulation with supplies and demands.
+- Circulation with lower bounds.
+- Scheduling and other flow applications.
+- Reductions from real-world problems into flow networks.
+
+**Intractability**
+
+- Decision problems.
+- Polynomial-time algorithms and complexity.
+- P and NP.
+- Certificates and polynomial-time verification.
+- Polynomial-time reductions.
+- Reduction direction.
+- NP-hardness and NP-completeness.
+- 3-SAT and 3-colouring.
+- Proving membership in NP and NP-hardness.
+- Constructing reductions and proving both directions.
+
+### Assignment evidence
+
+- Assignment 1: asymptotic growth, loop analysis, algorithm design, stable matching (excluded), BFS and correctness proofs.
+- Assignment 2: strongly connected components, topological sorting, cycle extraction, greedy scheduling, exchange arguments, Dijkstra, Prim and time-dependent shortest paths.
+- Assignment 3: Kruskal, Union-Find, recurrences, recursive polynomial multiplication, dynamic programming, independent sets, knapsack and Bellman–Ford.
+- Assignment 4: Ford–Fulkerson, residual graphs, circulation with supplies and demands, reduction to maximum flow, 3-colouring to 4-colouring, and reduction-direction reasoning for NP-completeness.
+
+### Priority ranking
+
+**Highest priority**
+
+- Dynamic programming and the six-step method.
+- Ford–Fulkerson and residual graphs.
+- Network-flow reductions and circulation.
+- NP-completeness and reduction direction.
+- Recurrences, recursion trees and the Master theorem.
+- Dijkstra and Bellman–Ford.
+
+**High priority**
+
+- BFS and graph traversal.
+- Greedy algorithms and correctness proofs.
+- Prim, Kruskal and Union-Find.
+- Strongly connected components.
+- Topological sorting and cycle detection.
+- Runtime analysis.
+
+**Supporting review**
+
+- Basic definitions and graph terminology.
+- Algorithm paradigms and their differences.
+- P, NP and polynomial-time terminology.
+- Earlier conceptual material for true/false and short-answer questions.
+
+Do not allocate dedicated study time to stable matching or Gale–Shapley.
+
+### Main learning challenges
+
+The biggest expected difficulties are:
+
+1. Inventing the correct DP subproblem and recurrence.
+2. Completing all six steps of a DP solution, including correctness and traceback.
+3. Updating residual graphs correctly, especially reverse edges.
+4. Constructing flow networks from unfamiliar written scenarios.
+5. Understanding and proving polynomial-time reductions.
+6. Remembering the correct reduction direction for NP-hardness.
+7. Solving recurrences and knowing when the Master theorem does not apply.
+8. Writing concise but complete correctness and runtime arguments.
+
+### Estimated study workload
+
+Estimated focused preparation time from a near-zero starting point: **30–38 hours**.
+
+This is an approximate planning estimate, not an official course requirement.
+
+Suggested allocation:
+
+- Foundations and graph algorithms: 3–4 hours.
+- Greedy and graph algorithms: 4–5 hours.
+- Divide and conquer: 4–5 hours.
+- Dynamic programming: 5–6 hours.
+- Network flow: 4–5 hours.
+- Network-flow reductions: 3–4 hours.
+- NP-completeness: 3–4 hours.
+- Mixed exam practice: 4–5 hours.
+
+### Required study-plan approach
+
+Teach the material from the beginning rather than assuming prior understanding. Use simple explanations, worked examples, and progressively harder practice questions. Prioritize post-midterm material while retaining the earlier foundations required for the cumulative final.
+
+Include active problem-solving, independent attempts, error correction, timed sample-exam practice, and a progress tracker that distinguishes between topics I have only read, topics I understand, and topics I can solve independently.
+
+Use the official sample final and assignment questions to guide practice. Do not treat the sample's exact questions or mark distribution as guaranteed to appear on the actual final.
+
+**CMPT 307 is now sufficiently analyzed for the combined study-plan prompt.** We can use this as Course 1 and move on to Course 2: STAT 271.

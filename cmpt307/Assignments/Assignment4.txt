@@ -1,0 +1,227 @@
+3. Which way does the reduction go? [10 marks]
+(a) [4 marks] Show that 3-Colour ≤P 4-Colour. That is, given a graph G, build a graph G′
+such that G is 3-colourable if and only if G′ is 4-colourable. Describe exactly what you add
+to G (which nodes, and which edges), and say why G 3-colourable ⇒ G′ 4-colourable and G′
+4-colourable ⇒ G 3-colourable.
+(b) [6 marks] A classmate says they have proved a new problem X is NP-complete, as fol-
+lows: “I showed X is in NP, and I gave a polynomial-time reduction from X to 3-Sat (i.e.,
+X ≤P 3-Sat).” Is the argument valid? Explain what their reduction does establish, and what
+a correct proof would have to show instead.
+
+2. Is there enough blood? [10 marks]
+A clinic has blood of four types on hand and expects patients of the same four types next week;
+each patient needs one unit. A patient of type O can receive only O blood; type A can receive A
+or O; type B can receive B or O; type AB can receive any type.
+blood type O A B AB total
+units on hand 9 7 4 2 22
+patients expected 6 9 3 4 22
+The clinic wants to know whether every patient can get a compatible unit. No proofs are needed
+in this problem, and you do not need to compute a maximum flow.
+(a) [5 marks] Model the question as a circulation with supplies and demands, as in lecture: draw
+the directed graph, write the number d(v) at every node and a capacity on every edge.
+(b) [5 marks] Draw the flow network that the lecture’s reduction builds from your circulation,
+with the source, the sink and every capacity. Which value of the maximum flow means that
+every patient can get blood?
+
+1. Ford–Fulkerson [10 marks]
+A classmate ran the greedy algorithm
+from lecture on the network on the
+right. It pushed 5 units along s → b →
+h → g → t, then 7 units along s → a →
+t, then 1 unit along s → b → h → t, and
+then got stuck. The figure shows the re-
+sulting flow f : each label is f (e)/c(e),
+the flow on the edge over its capacity.
+s
+a
+b
+g
+h
+t
+7/12
+6/10
+0/3 7/7
+0/2
+6/6
+5/11 1/9
+5/5
+Continue Ford–Fulkerson from f until it stops. For each iteration:
+• draw the residual graph Gf of the current flow, with the residual capacity on every edge, distin-
+guish which edges are “send more” and which are “undo” edges, as in lecture;
+• give the augmenting path you choose in Gf and its bottleneck δ.
+Finish with the residual graph in which there is no augmenting path.
+
+1. Ford–Fulkerson [10 marks]
+Initial flow: The current flow has value 13.
+
+The residual capacity of a forward edge is \(c(e)-f(e)\). The residual capacity of a reverse edge is \(f(e)\).
+Iteration 1: Initial residual graph
+Send more (forward edges):
+- \(s\rightarrow a: 5\)
+- \(s\rightarrow b: 4\)
+- \(a\rightarrow g: 3\)
+- \(b\rightarrow g: 2\)
+- \(h\rightarrow g: 6\)
+- \(h\rightarrow t: 8\)
+Undo (reverse edges):
+- \(a\rightarrow s: 7\)
+- \(b\rightarrow s: 6\)
+- \(t\rightarrow a: 7\)
+- \(h\rightarrow b: 6\)
+- \(g\rightarrow h: 5\)
+- \(t\rightarrow h: 1\)
+- \(t\rightarrow g: 5\)
+Choose the augmenting path:
+\[
+s\rightarrow a\rightarrow g\rightarrow h\rightarrow t
+\]
+
+The edge \(g\rightarrow h\) is an undo edge.
+
+Bottleneck:
+\[
+\delta=\min(5,3,5,8)=3
+\]
+
+Augment by 3 units.
+
+Updated flow value: \(13+3=16\).
+Iteration 2: Updated residual graph
+Send more (forward edges):
+- \(s\rightarrow a: 2\)
+- \(s\rightarrow b: 4\)
+- \(b\rightarrow g: 2\)
+- \(h\rightarrow g: 9\)
+- \(h\rightarrow t: 5\)
+Undo (reverse edges):
+- \(a\rightarrow s: 10\)
+- \(b\rightarrow s: 6\)
+- \(g\rightarrow a: 3\)
+- \(t\rightarrow a: 7\)
+- \(g\rightarrow b: 0\) (omit)
+- \(h\rightarrow b: 6\)
+- \(g\rightarrow h: 2\)
+- \(t\rightarrow h: 4\)
+- \(t\rightarrow g: 5\)
+Choose the augmenting path:
+\[
+s\rightarrow b\rightarrow g\rightarrow h\rightarrow t
+\]
+
+The edge \(g\rightarrow h\) is an undo edge.
+
+Bottleneck:
+\[
+\delta=\min(4,2,2,5)=2
+\]
+
+Augment by 2 units.
+
+Updated flow value: \(16+2=18\).
+Iteration 3: Final residual graph
+Send more (forward edges):
+- \(s\rightarrow a: 2\)
+- \(s\rightarrow b: 2\)
+- \(h\rightarrow g: 11\)
+- \(h\rightarrow t: 3\)
+Undo (reverse edges):
+- \(a\rightarrow s: 10\)
+- \(b\rightarrow s: 8\)
+- \(g\rightarrow a: 3\)
+- \(t\rightarrow a: 7\)
+- \(g\rightarrow b: 2\)
+- \(h\rightarrow b: 6\)
+- \(t\rightarrow h: 6\)
+- \(t\rightarrow g: 5\)
+There is no augmenting path from \(s\) to \(t\), because neither \(a\) nor \(b\) has a remaining forward path toward \(t\).
+Final maximum flow = 18
+
+2. Is There Enough Blood? [10 marks]
+(a) Model as a circulation [5 marks]
+Create separate supply and demand nodes for each blood type.
+
+Node demands/supplies:
+Node	\(d(v)\)
+O supply	+9
+A supply	+7
+B supply	+4
+AB supply	+2
+O patients	-6
+A patients	-9
+B patients	-3
+AB patients	-4
+
+Directed compatibility edges (capacity 22 each):
+- O supply → O patients
+- O supply → A patients
+- O supply → B patients
+- O supply → AB patients
+- A supply → A patients
+- A supply → AB patients
+- B supply → B patients
+- B supply → AB patients
+- AB supply → AB patients
+All edges have capacity 22.
+(b) Construct the flow network [5 marks]
+Add a source \(s\) and sink \(t\).
+
+Source edges:
+Edge	Capacity
+\(s\rightarrow O_{\text{supply}}\)	9
+\(s\rightarrow A_{\text{supply}}\)	7
+\(s\rightarrow B_{\text{supply}}\)	4
+\(s\rightarrow AB_{\text{supply}}\)	2
+
+Sink edges:
+Edge	Capacity
+\(O_{\text{patients}}\rightarrow t\)	6
+\(A_{\text{patients}}\rightarrow t\)	9
+\(B_{\text{patients}}\rightarrow t\)	3
+\(AB_{\text{patients}}\rightarrow t\)	4
+
+Keep all the compatibility edges from part (a), with capacity 22.
+
+The total required flow is:
+\[
+6+9+3+4=22
+\]
+
+Answer:
+
+Every patient can receive compatible blood if and only if:
+\[
+\boxed{\text{Maximum flow}=22}
+\]
+
+
+3. Which Way Does the Reduction Go? [10 marks]
+(a) Show that 3-Colour \(\leq_P\) 4-Colour [4 marks]
+Construction:
+
+Given a graph \(G=(V,E)\), construct \(G'\) by:
+1. Adding one new vertex \(x\).
+2. Connecting \(x\) to every vertex in \(G\).
+3. Keeping all original vertices and edges unchanged.
+Proof:
+
+\((\Rightarrow)\) Suppose \(G\) is 3-colourable.
+
+Since \(G\) can be coloured using three colours, assign a fourth colour to the new vertex \(x\). Since \(x\) is connected to every original vertex, this produces a valid 4-colouring of \(G'\).
+
+\((\Leftarrow)\) Suppose \(G'\) is 4-colourable.
+
+Since \(x\) is connected to every vertex in \(G\), none of the original vertices can use the colour assigned to \(x\). Therefore, the original graph \(G\) can be coloured using at most three colours.
+
+Thus,
+\[
+G\text{ is 3-colourable}
+\iff
+G'\text{ is 4-colourable}.
+\]
+
+The construction takes polynomial time because it adds one vertex and \(|V|\) edges.
+
+Therefore,
+\[
+\boxed{3\text{-Colour}\leq_P4\text{-Colour}}
+\]
