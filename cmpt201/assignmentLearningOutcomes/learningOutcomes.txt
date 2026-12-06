@@ -1,0 +1,42 @@
+A9: Memory Manager
+Understand how client code can use alloc(), dealloc(), and allocopt().
+Understand how the provided test code exercises these functions. No need to fully understand details of gtest.
+Able to use allocinfo() if given the struct allocinfo.
+Allocation
+Able to understand and implement use of sbrk() to create more memory.
+Know the struct header: its size, its purpose, and where it is placed for allocated and unallocated blocks.
+Able to understand and implement removing free blocks from the linked list according to the three allocation algorithms: FIRST_FIT, BEST_FIT, and WORST_FIT.
+Able to understand and implement splitting free blocks, and know how header size impacts splitting.
+Deallocation
+Able to understand and implement adding free blocks to the linked list.
+Able to understand and implement coalescing of free space.
+Resetting
+Able to understand and implement allocopt() and how it resets the allocated space back to the initial point.
+A10: Map Reduce
+Understand the three-stage MapReduce algorithm including what each stage takes as input, its job, and what it produces as output.
+Able to analyze an example use of the MapReduce algorithm.
+Understand how to work with pointers to pass different threads part of an array.
+Able to use POSIX threads: create, join.
+Able to use POSIX mutexes.
+Able to use function pointers: write code for declaring variable, passing to function, calling.
+Note: Use of the uthash library is recommended but not required, therefore it is not a required learning outcome.
+A11: Group Chat - Networking
+Know the messaging protocol required by the assignment, including packet structure, packet types, client-server interactions.
+Know how to run the client, server, and the the test code (such as command line arguments).
+You do not need to memorize what is tested by each test.
+Know TCP networking:
+What functions must be called, and in the correct order, to create and use a TCP connection.
+What functions can be used to find the human readable IP address and port number of the remote socket on a TCP connection.
+How to handle multiple concurrent TCP connections. You do not need to know how to use epoll.
+How to send and receive messages on a TCP connection concurrently.
+Know how to implement all of the above in C. If needed, you will be provided the function prototypes.
+A12: Blockchain
+Note: There is no quiz for this assignment: marks from the assignment will not be adjusted.
+
+Know the structure of a block chain.
+Where does the hash of a block appear, and what is its purpose?
+If someone were to tamper with a block (changing its hash) which other blocks would need to change?
+What is the purpose of the nonce? What is the difficulty argument?
+What is mining in terms of a block chain?
+What algorithm is used to verify the block chain?
+Understand how to use functions in OpenSSL's libcrypto library for SHA256.
