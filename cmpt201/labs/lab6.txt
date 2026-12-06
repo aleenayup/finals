@@ -1,0 +1,65 @@
+Lab 6 - Pair Debugging
+Prerequisite Skills for This Lab
+C Skills
+Able to work with a C linked-list.
+See YouTube Video on Linked List in C
+Able to create and use structs.
+Able to use pointers: type cast, dereference, pointer arithmetic.
+Able to compile, run, and debug C programs.
+Debugging Skills
+Able to effectively use the debugger cgdb.
+Understand use of assert for checking what should be true as a program executes.
+
+
+Task 1: Debugging with the Debugger
+Clone this Starter repository for Lab 6 in your cmpt201 docker container with these starter files:
+example_1.c
+example_2.c
+CMakeLists.txt
+Find a partner to work with (highly recommended, but not required).
+Run example_1.c and see the error:
+Read and run example_1.c; observe the error.
+Use cmake to generate a debug build (-DCMAKE_BUILD_TYPE=Debug)
+Ensure you are using the correct CMake command to create the build scripts:
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+cd build
+Each time you make a change to your program, you just need to build and run:
+make ./example1 or use debugger cgdb ./example1
+Suggestion: Have two terminals open: one in the build/ folder to run your program, the other with nvim editing the files.
+Use cgdb to debug the program. Insert breakpoints and step through the code
+Hint - cgdb Commands
+Hint - View state
+Change the example_1.c file to correct the bug(s).
+
+
+Task 2: Debugging with Assertions
+With a partner, investigate example_2.c
+Read and run example_2.c.
+Did it run without error? Check the code to see what tests are currently in the code. There is a bug though!
+Write a function which iterates through the list and returns the sum of all elements in the list.
+Add an ASSERT() statements at the end of main() to check that the info.sum value equals what your sum function is returning.
+This sum is called a side property:
+The code already calculated the sum, and now you have written a second way to calculate it.
+Run the program; it should now fail your assert.
+Before debugging the problem, let's improve the ASSERT() macro to also display the file and line number where the assert fails.
+In C, the macro __FILE__ and __LINE__ expand to be the file name and line number of the line where they are.
+Add a new fprintf() statement inside ASSERT() to also print out the current file and line info.
+Note that since ASSERT() is a macro, it gets expanded in the original code, and hence __LINE__ will be the line number of the ASSERT() call, not the line number where the ASSERT() macro is defined.
+Hint - Slash
+Hint - Types
+Add assertions to find the bug in example_2.c.
+Hint - Placement
+Hint - Debug
+Change the example_2.c file to correct the bug; leave your assertions in place.
+When done, help others.
+
+
+3. Reviewing (15 mins)
+During the last 15 minutes of the in-person lab, TAs will walk through debugging these issues.
+Discussion Points
+How can cgdb be used to see the state of the program as it runs.
+Talk through stepping through the program and looking at its state.
+What is the bug?
+Now that you have seen the solution:
+Ensure you can debug the programs using the expected tools. Not just can you see the bug, but you should be comfortable with the tools.
+Finish correcting your solution: don't just copy the solution, but it is OK if you use the ideas you saw to help you finish.
