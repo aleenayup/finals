@@ -1,0 +1,1995 @@
+# **CMPT 201 — Complete Course Analysis**
+
+Systems Programming · Simon Fraser University · Fall 2026 · Section D1
+
+Course materials reviewed
+
+Exam: December 15, 2026
+
+Starting from zero
+
+This is the consolidated CMPT 201 course analysis, following the structure and depth of your CMPT 307 analysis.
+
+It uses:
+
+1. Your professor's final examination instructions.
+2. All 12 lecture slide PDFs in your ZIP (Weeks 7–12).
+3. All four assignment descriptions (A9–A12).
+4. The assignment learning outcomes.
+5. All seven lab descriptions (Labs 5–11).
+6. The Fall 2023 sample final you just uploaded.
+7. Your personal circumstances and exam date.
+
+**Important distinction:** The sample final is labelled CMPT 218, Fall 2023, and was written by a different instructor. It is useful for identifying possible question styles and testing important concepts, but it is not evidence of Brian Fraser's exact exam structure or question distribution.
+
+# **1. Overall Course Structure and Scope**
+
+## **1.1 Course information**
+
+| Category                     | Details                                      |
+| ---------------------------- | -------------------------------------------- |
+| University                   | Simon Fraser University                      |
+| Course                       | CMPT 201 — Systems Programming               |
+| Professor                    | Brian Fraser                                 |
+| Section                      | D1                                           |
+| Exam date                    | Tuesday, December 15, 2026                   |
+| Exam time                    | 3:30 PM – 6:30 PM                            |
+| Location                     | SRYE 1002                                    |
+| Duration                     | 180 minutes                                  |
+| Actual expected writing time | Approximately 2 hours                        |
+| Format                       | Multiple choice, short answer, C programming |
+| Exam medium                  | Handwritten, on paper                        |
+| Calculator                   | Not permitted                                |
+| Notes                        | Not permitted                                |
+| Reference sheet              | Professor-provided reference page            |
+
+## **1.2 Exact examinable material**
+
+Your professor explicitly states:
+
+> The exam is not cumulative for the full course. It covers slides #7–Threads through to #12–Cryptography (inclusive).
+
+This gives us six primary lecture sections.
+
+| Course section | Lecture         | Main subject                              |
+| -------------- | --------------- | ----------------------------------------- |
+| 7              | Threads         | Multithreading and POSIX threads          |
+| 8              | Synchronization | Mutexes and synchronization patterns      |
+| 9              | Files           | File I/O and file systems                 |
+| 10             | Networking      | Sockets, IPv4 and multiple clients        |
+| 11             | IPC             | Pipes, FIFOs and shared memory            |
+| 12             | Cryptography    | Cryptographic algorithms and applications |
+
+There is an additional requirement:
+
+**Assignments A9–A12 are also examinable.**
+
+This means we cannot restrict our preparation to the six lecture topics.
+
+### **What is excluded?**
+
+Lectures 1–6 are not explicitly examinable as independent topics.
+
+However, earlier concepts may be needed to understand the examinable material.
+
+For example:
+
+- Pointers are necessary for working with threads and memory.
+- Processes are necessary for understanding IPC.
+- File descriptors are necessary for files, sockets and pipes.
+- Memory management is necessary for understanding A9.
+- Basic C programming is necessary throughout the course.
+
+We should review these prerequisites when needed rather than studying Weeks 1–6 as though they were independently examinable.
+
+## **1.3 Complete material inventory**
+
+**Materials provided**
+
+Lecture slide PDFs
+
+12
+
+Assignments
+
+4
+
+Labs
+
+7
+
+Assignment learning outcomes
+
+Included
+
+Sample final
+
+Included
+
+**Not available**
+
+- Sample final solutions.
+- Midterm exam and solutions.
+- Quiz questions and solutions.
+- Additional professor-provided review questions.
+
+The material provided is sufficient to build a comprehensive study plan. We do not need to wait for additional resources before starting.
+
+# **2. Complete Examinable Topic Breakdown**
+
+This section identifies the topics and subtopics you should understand for the final.
+
+I have separated the material into the six lecture sections and the four assignments so that we do not accidentally overlook assignment-specific learning outcomes.
+
+## **2.1 Lecture 7 — Threads**
+
+
+
+High difficulty
+
+High priority
+
+
+
+**Main objective:** Understand how multiple threads execute within a process, how they share resources and how to create and manage threads using POSIX threads.
+
+### **A. Thread fundamentals**
+
+- What is a thread?
+- What is multithreading?
+- Difference between processes and threads.
+- Difference between single-threaded and multithreaded programs.
+- Main thread.
+- Thread execution.
+- Parallelism versus concurrency.
+- Thread scheduling.
+- Shared address space.
+- What memory is shared between threads?
+- What memory is private to each thread?
+- Thread stacks.
+- Shared global variables.
+- Thread-local variables.
+- Advantages and disadvantages of multithreading.
+
+### **B. POSIX threads (pthreads)**
+
+Understand the following functions and their purposes:
+
+| Function           | Purpose                         |
+| ------------------ | ------------------------------- |
+| `pthread_create()` | Creates a new thread            |
+| `pthread_join()`   | Waits for a thread to finish    |
+| `pthread_exit()`   | Terminates the calling thread   |
+| `pthread_detach()` | Detaches a thread               |
+| `pthread_self()`   | Returns the calling thread's ID |
+
+You should understand:
+
+- What arguments `pthread_create()` receives.
+- How to define a thread function.
+- Why thread functions return `void *`.
+- How to pass arguments into a thread.
+- How to retrieve a thread's return value.
+- Difference between joining and detaching.
+- What happens if the main thread terminates.
+- What happens when a thread finishes.
+- Why joining a thread matters.
+
+### **C. Practical programming skills**
+
+You should be able to write code that:
+
+1. Declares a thread identifier.
+2. Creates a thread.
+3. Passes an argument to the thread.
+4. Executes a thread function.
+5. Waits for the thread to finish.
+6. Retrieves its return value when required.
+
+### **D. Concurrency concepts**
+
+- Concurrent execution.
+- Interleaving.
+- Nondeterministic execution.
+- Shared variables.
+- Race conditions.
+- Data races.
+- Atomic operations.
+- Thread safety.
+
+**Important:** Threads are a foundation for Synchronization and MapReduce. You should understand this section before moving on to Week 8.
+
+**Related practical material:**
+
+- Lab 8: Threading Activity with uthash.
+- Assignment A10: Simple MapReduce.
+
+## **2.2 Lecture 8 — Synchronization**
+
+
+
+Very high difficulty
+
+Critical priority
+
+
+
+**Main objective:** Understand how multiple threads safely access shared resources and how synchronization mechanisms coordinate their execution.
+
+This is one of the most important sections to master because it combines conceptual reasoning with code tracing and programming.
+
+### **A. Race conditions and critical sections**
+
+- What is a race condition?
+- What is a data race?
+- What is a critical section?
+- Why shared variables create problems.
+- How thread interleaving affects results.
+- Why operations that appear simple may not be atomic.
+- How to protect shared resources.
+- What is mutual exclusion?
+- What is synchronization?
+
+### **B. Mutexes**
+
+Understand:
+
+- What is a mutex?
+- Why mutexes are necessary.
+- Mutual exclusion.
+- Locking and unlocking.
+- Critical-section protection.
+- Blocking behaviour.
+- Mutex initialization.
+- Mutex ownership.
+
+Important functions:
+
+| Function                  | Purpose                                     |
+| ------------------------- | ------------------------------------------- |
+| `pthread_mutex_lock()`    | Acquires a mutex                            |
+| `pthread_mutex_unlock()`  | Releases a mutex                            |
+| `pthread_mutex_trylock()` | Attempts to acquire a mutex without waiting |
+
+You should understand:
+
+- What happens when a thread locks an already-locked mutex.
+- What happens when a thread tries to unlock a mutex.
+- How mutexes prevent simultaneous access.
+- What happens if a mutex is not released.
+- How multiple mutexes can create problems.
+
+### **C. Deadlocks**
+
+- What is a deadlock?
+- How deadlocks occur.
+- Circular waiting.
+- Resource allocation.
+- Multiple locks.
+- Lock ordering.
+- Deadlock prevention.
+- Recognizing deadlocks in code.
+- How to change code to avoid deadlocks.
+
+You should know the four necessary conditions for deadlock:
+
+1. Mutual exclusion.
+2. Hold and wait.
+3. No preemption.
+4. Circular wait.
+
+You should be able to examine two threads that acquire multiple locks in different orders and explain why they can become deadlocked.
+
+### **D. Condition variables**
+
+Understand:
+
+- What is a condition variable?
+- Why condition variables are useful.
+- How condition variables work with mutexes.
+- Waiting for a condition.
+- Signalling another thread.
+- Broadcasting to multiple threads.
+- Producer-consumer synchronization.
+
+Important functions:
+
+| Function                   | Purpose                   |
+| -------------------------- | ------------------------- |
+| `pthread_cond_wait()`      | Waits for a condition     |
+| `pthread_cond_signal()`    | Wakes one waiting thread  |
+| `pthread_cond_broadcast()` | Wakes all waiting threads |
+
+You should understand why condition-variable waits are used with a mutex and why the condition should be checked in a loop.
+
+### **E. Semaphores**
+
+Understand:
+
+- What is a semaphore?
+- Binary versus counting semaphores.
+- Semaphore values.
+- Blocking and waking threads.
+- Semaphore initialization.
+- Producer-consumer patterns.
+- Controlling access to limited resources.
+
+Important functions:
+
+| Function     | Purpose                            |
+| ------------ | ---------------------------------- |
+| `sem_init()` | Initializes a semaphore            |
+| `sem_wait()` | Decrements or waits on a semaphore |
+| `sem_post()` | Increments or signals a semaphore  |
+
+You should be able to reason about semaphore initial values and the order of `sem_wait()` and `sem_post()` calls.
+
+### **F. Read-write locks**
+
+- What is a read-write lock?
+- Difference between readers and writers.
+- Multiple simultaneous readers.
+- Exclusive writers.
+- When read-write locks are useful.
+
+Important functions:
+
+- `pthread_rwlock_rdlock()`
+- `pthread_rwlock_wrlock()`
+
+### **G. Synchronization patterns**
+
+You should understand which synchronization mechanism is appropriate for a particular situation.
+
+| Mechanism          | Main purpose                                   |
+| ------------------ | ---------------------------------------------- |
+| Mutex              | Protect a critical section                     |
+| Semaphore          | Control access or coordinate execution         |
+| Condition variable | Wait for a particular condition                |
+| Read-write lock    | Allow concurrent readers and exclusive writers |
+
+**Related practical material:**
+
+- Lab 8: Threading Activity.
+- Assignment A10: MapReduce.
+
+## **2.3 Lecture 9 — Files and File Systems**
+
+
+
+High difficulty
+
+High priority
+
+
+
+**Main objective:** Understand how programs interact with files through system calls and standard I/O, and how file systems organize information.
+
+### **A. File descriptors**
+
+- What is a file descriptor?
+- How file descriptors work.
+- File descriptor numbers.
+- Standard input.
+- Standard output.
+- Standard error.
+- File descriptor inheritance.
+- File descriptors and processes.
+- File descriptors and open files.
+
+Know:
+
+| File descriptor | Purpose             |
+| --------------- | ------------------- |
+| `STDIN_FILENO`  | Standard input (0)  |
+| `STDOUT_FILENO` | Standard output (1) |
+| `STDERR_FILENO` | Standard error (2)  |
+
+### **B. Unbuffered file I/O**
+
+Understand the following functions:
+
+| Function  | Purpose                            |
+| --------- | ---------------------------------- |
+| `open()`  | Opens a file                       |
+| `read()`  | Reads bytes                        |
+| `write()` | Writes bytes                       |
+| `close()` | Closes a file descriptor           |
+| `lseek()` | Changes file offset                |
+| `fcntl()` | Controls file descriptor behaviour |
+
+Additional concepts:
+
+- File opening modes.
+- Read-only, write-only and read-write.
+- `O_RDONLY`, `O_WRONLY`, `O_RDWR`.
+- `O_CREAT`.
+- `O_APPEND`.
+- `O_NONBLOCK`.
+- File permissions.
+- `S_IRWXU`, `S_IRUSR`, `S_IWUSR`, `S_IRWXG`.
+- File offsets.
+- Reading and writing at an offset.
+- Return values of `read()` and `write()`.
+- Partial reads and writes.
+- End-of-file behaviour.
+
+### **C. Buffered I/O**
+
+Understand the standard C I/O functions:
+
+- `fopen()`
+- `fclose()`
+- `fprintf()`
+- `fscanf()`
+- `fputc()`
+- `fputs()`
+- `fgetc()`
+- `fgets()`
+- `fdopen()`
+- `fileno()`
+- `fflush()`
+
+You should understand:
+
+- Buffered versus unbuffered I/O.
+- `FILE *` versus file descriptors.
+- How buffering works.
+- Why data may not immediately appear on disk.
+- How to convert between a file descriptor and a `FILE` stream.
+
+### **D. File offsets**
+
+- What is a file offset?
+- How `read()` changes the offset.
+- How `write()` changes the offset.
+- How `lseek()` changes the offset.
+- `SEEK_SET`.
+- `SEEK_CUR`.
+- `SEEK_END`.
+- Why an open file maintains an offset.
+
+### **E. File systems**
+
+Understand:
+
+- What is a file system?
+- How file systems organize files.
+- Directories.
+- Disk partitions.
+- Inodes.
+- File metadata.
+- File names versus inode numbers.
+- Hard links.
+- Soft/symbolic links.
+- Differences between hard and soft links.
+- File deletion and `unlink()`.
+- The relationship between directory entries and inodes.
+
+### **F. The UNIX everything-is-a-file model**
+
+- Device files.
+- `/dev`.
+- `/proc`.
+- `/sys`.
+- Accessing system information using file I/O.
+- Standard device files such as `/dev/null` and `/dev/zero`.
+
+**Related practical material:**
+
+- File I/O concepts support A11 and A11's socket programming.
+- File descriptors are essential for understanding pipes and IPC in Week 11.
+
+## **2.4 Lecture 10 — Networking**
+
+
+
+Very high difficulty
+
+Critical priority
+
+
+
+**Main objective:** Understand network communication using sockets, how TCP connections work, and how servers communicate with multiple clients.
+
+### **A. Networking fundamentals**
+
+- What is networking?
+- Networking layers.
+- Application layer.
+- Transport layer.
+- IP/network layer.
+- Link/MAC layer.
+- Physical layer.
+- MAC addresses.
+- IP addresses.
+- Port numbers.
+- Client-server architecture.
+- Local versus remote communication.
+
+### **B. TCP versus UDP**
+
+Understand:
+
+- What is TCP?
+- What is UDP?
+- Connection-oriented communication.
+- Connectionless communication.
+- Reliable delivery.
+- Ordering.
+- Packet loss.
+- Retransmission.
+- Stream communication.
+- Datagram communication.
+
+You should be able to compare TCP and UDP and identify which is appropriate for different scenarios.
+
+### **C. Socket fundamentals**
+
+Understand:
+
+- What is a socket?
+- What is a socket descriptor?
+- Stream sockets.
+- Datagram sockets.
+- `SOCK_STREAM`.
+- `SOCK_DGRAM`.
+- `AF_INET`.
+- `AF_INET6`.
+- `AF_UNIX`.
+- Client and server sockets.
+
+### **D. Socket system calls**
+
+You must understand the purpose and sequence of the following:
+
+| Function     | Purpose                                 |
+| ------------ | --------------------------------------- |
+| `socket()`   | Creates a socket                        |
+| `bind()`     | Assigns an address and port             |
+| `listen()`   | Marks a TCP socket as passive/listening |
+| `accept()`   | Accepts an incoming connection          |
+| `connect()`  | Connects a client to a server           |
+| `send()`     | Sends data                              |
+| `recv()`     | Receives data                           |
+| `sendto()`   | Sends a datagram                        |
+| `recvfrom()` | Receives a datagram                     |
+
+### **E. TCP connection sequence**
+
+You should be able to reproduce the general sequence.
+
+**TCP server**
+
+1. `socket()` — create socket
+2. `bind()` — assign address and port
+3. `listen()` — wait for connections
+4. `accept()` — accept a client
+5. `recv()` / `send()` — communicate
+6. `close()` — close the connection
+
+**TCP client**
+
+1. `socket()` — create socket
+2. `connect()` — connect to server
+3. `send()` / `recv()` — communicate
+4. `close()` — close the connection
+
+### **F. IPv4 and AF_INET**
+
+- IPv4 addresses.
+- `struct sockaddr_in`.
+- `struct in_addr`.
+- `sin_family`.
+- `sin_port`.
+- `sin_addr`.
+- `INADDR_ANY`.
+- `INADDR_LOOPBACK`.
+- `inet_pton()`.
+- `inet_ntop()`.
+- Human-readable versus binary IP addresses.
+
+### **G. Network byte order**
+
+- Host byte order.
+- Network byte order.
+- Big-endian representation.
+- Why different computer architectures need a consistent representation.
+- `htons()`.
+- `htonl()`.
+- `ntohs()`.
+- `ntohl()`.
+
+### **H. Handling multiple clients**
+
+Understand three approaches from Lecture 10.3:
+
+1. Thread per connection.
+2. Non-blocking sockets.
+3. Kernel notification / I/O multiplexing.
+
+Additional concepts:
+
+- Why a server needs to handle multiple clients.
+- Blocking versus non-blocking operations.
+- How multiple connections can be monitored.
+- `select()`, `poll()` and `epoll()`.
+- Advantages and disadvantages of different approaches.
+- `epoll_create()`.
+- `epoll_ctl()`.
+- `epoll_wait()`.
+
+**Important assignment-specific distinction:** A11's learning outcomes explicitly say you do not need to know how to use `epoll`. However, `epoll` is included in the lecture material, and the professor says all lecture material is testable. Therefore, understand its purpose and general operation, but prioritize the assignment's explicitly required socket skills.
+
+**Related practical material:**
+
+- Lab 9: Socket Programming.
+- Lab 10: Socket Programming with Multiple Clients.
+- Assignment A11: Group Chat Server.
+
+## **2.5 Lecture 11 — Inter-Process Communication (IPC)**
+
+
+
+High difficulty
+
+Critical priority
+
+
+
+**Main objective:** Understand how separate processes communicate using pipes, FIFOs, message queues and shared memory.
+
+### **A. IPC fundamentals**
+
+- What is inter-process communication?
+- Why processes need to communicate.
+- Parent-child communication.
+- Communication between unrelated processes.
+- IPC mechanisms.
+- Pipes.
+- FIFOs.
+- Message queues.
+- Shared memory.
+- Memory mapping.
+
+### **B. Pipes**
+
+Understand:
+
+- What is a pipe?
+- How `pipe()` works.
+- Read end and write end.
+- File descriptors returned by `pipe()`.
+- Unidirectional communication.
+- Parent-child communication.
+- File descriptor inheritance through `fork()`.
+- Closing unused pipe ends.
+- Pipe buffer.
+- `PIPE_BUF`.
+- Blocking behaviour.
+- End-of-file behaviour.
+- What happens when all write ends are closed.
+- Reading and writing through pipes.
+
+### **C. Redirecting standard input/output**
+
+Understand:
+
+- `dup2()`.
+- File descriptor duplication.
+- Redirecting standard input.
+- Redirecting standard output.
+- Connecting a pipe to standard input or output.
+- How child processes can communicate through standard streams.
+
+### **D. FIFOs**
+
+- What is a FIFO?
+- Named pipes.
+- `mkfifo()`.
+- Difference between ordinary pipes and FIFOs.
+- Communication between unrelated processes.
+- Opening and closing FIFOs.
+- How FIFO communication works.
+
+### **E. Message queues**
+
+- What are message queues?
+- How they support IPC.
+- Difference between byte streams and messages.
+- When message queues are useful.
+
+### **F. Memory mapping**
+
+Understand:
+
+- What is memory mapping?
+- Why memory mapping is useful.
+- Mapping a file into memory.
+- `mmap()`.
+- `munmap()`.
+- Mapping length.
+- Memory protection.
+- `PROT_READ`.
+- `PROT_WRITE`.
+- `MAP_SHARED`.
+- `MAP_PRIVATE`.
+- `MAP_ANONYMOUS`.
+- File-backed mappings.
+- Anonymous mappings.
+
+### **G. Shared memory**
+
+- What is shared memory?
+- How separate processes can share memory.
+- Shared versus private mappings.
+- Shared file mappings.
+- Shared anonymous mappings.
+- Memory mapping between related processes.
+- Memory mapping between unrelated processes.
+
+Important functions:
+
+| Function       | Purpose                                   |
+| -------------- | ----------------------------------------- |
+| `mmap()`       | Maps memory                               |
+| `munmap()`     | Removes a memory mapping                  |
+| `shm_open()`   | Creates or opens shared memory            |
+| `ftruncate()`  | Sets the size of the shared-memory object |
+| `shm_unlink()` | Removes the shared-memory name            |
+
+**Related practical material:**
+
+- Lecture 11.1: Pipes.
+- Lecture 11.2: Shared Memory.
+- Sample final questions 5–7 and 20.
+
+## **2.6 Lecture 12 — Cryptography**
+
+
+
+High difficulty
+
+High priority
+
+
+
+**Main objective:** Understand the fundamentals of cryptographic algorithms and how cryptography is used to protect information, verify integrity and establish authenticity.
+
+### **A. Cryptography fundamentals**
+
+- What is cryptography?
+- Plaintext.
+- Ciphertext.
+- Encryption.
+- Decryption.
+- Cryptographic keys.
+- Secret algorithms versus public algorithms.
+- Security through keys rather than secret algorithms.
+- CIA security model.
+
+The CIA model:
+
+| Component       | Meaning                                        |
+| --------------- | ---------------------------------------------- |
+| Confidentiality | Only authorized parties can access information |
+| Integrity       | Information has not been improperly changed    |
+| Availability    | Information and services remain accessible     |
+
+### **B. Cryptographic algorithms**
+
+- Symmetric encryption.
+- Asymmetric encryption.
+- Public keys.
+- Private keys.
+- Secret keys.
+- Encryption and decryption.
+- Key length.
+- Algorithm security.
+- Traditional cryptography.
+- Modern cryptography.
+- RSA fundamentals.
+
+### **C. Cryptographic hash functions**
+
+- What is a hash function?
+- What is a cryptographic hash?
+- Fixed-length output.
+- Deterministic behaviour.
+- One-way properties.
+- Preimage resistance.
+- Second-preimage resistance.
+- Collision resistance.
+- Strong collision resistance.
+- Hash collisions.
+- Birthday attacks.
+- SHA-256.
+
+### **D. Password security**
+
+- Why passwords should not be stored in plaintext.
+- Password hashing.
+- `/etc/shadow`.
+- Salt.
+- Rainbow table attacks.
+- Why salts are useful.
+- Password verification.
+
+### **E. Secure digests**
+
+- What is a secure digest?
+- Document integrity.
+- Hashing a document.
+- Comparing hashes.
+- Detecting modifications.
+- SHA-256 applications.
+
+### **F. Digital signatures**
+
+- What is a digital signature?
+- How digital signatures work.
+- Signing a document.
+- Verifying a signature.
+- Public-key cryptography and hashing.
+- Signer and verifier.
+- Authenticity.
+- Integrity.
+- Private-key signing.
+- Public-key verification.
+
+### **G. Certificates and trust**
+
+- Digital certificates.
+- Certificate authorities.
+- Chain of trust.
+- HTTPS.
+- Website authentication.
+- SSH keys.
+
+**Related practical material:**
+
+- Lab 11: Digital Signature Verification.
+- Assignment A12: Simple Blockchain.
+
+# **3. Assignment-by-Assignment Analysis**
+
+This section is extremely important because Brian explicitly states that A9–A12 are examinable.
+
+The assignment learning outcomes file is particularly useful here. It identifies the exact knowledge and programming skills students are expected to retain.
+
+We should use those learning outcomes as a checklist rather than trying to memorize every line of the assignment implementations.
+
+## **3.1 Assignment 9 — Memory Manager**
+
+
+
+High difficulty
+
+Important supporting material
+
+
+
+**Main objective:** Understand how a memory allocator manages allocated and free memory using a linked list and different allocation algorithms.
+
+### **Concepts to understand**
+
+**A. Allocator fundamentals**
+
+- What is a memory allocator?
+- Difference between `alloc()` and `dealloc()`.
+- Relationship between allocation and deallocation.
+- How a program requests memory.
+- How memory is returned to the free list.
+- What is a free list?
+- What is a memory block?
+- What is a block header?
+- Why headers are necessary.
+
+**B. Heap management**
+
+- Program break.
+- `sbrk()`.
+- Increasing the heap.
+- Memory increments.
+- Heap-size limits.
+- What happens when memory runs out.
+- Why `malloc()` cannot be used alongside the assignment's `sbrk()` allocator.
+
+**C. Allocation algorithms**
+
+You must understand all three algorithms:
+
+| Algorithm | How it works                                           |
+| --------- | ------------------------------------------------------ |
+| FIRST_FIT | Uses the first free block large enough for the request |
+| BEST_FIT  | Uses the smallest suitable free block                  |
+| WORST_FIT | Uses the largest suitable free block                   |
+
+You should be able to examine a free list and determine which block each algorithm selects.
+
+**D. Splitting**
+
+- Why free blocks are split.
+- How a block is divided.
+- Where the new header goes.
+- How header size affects splitting.
+- When a block should not be split.
+
+**E. Deallocation**
+
+- Returning a block to the free list.
+- Updating linked-list pointers.
+- Inserting free blocks.
+- Coalescing adjacent free blocks.
+- Why coalescing is important.
+- Preventing external fragmentation.
+
+**F. Resetting and statistics**
+
+- `allocopt()`.
+- Resetting the allocator.
+- `allocinfo()`.
+- Understanding allocator statistics.
+- How allocation algorithms affect free memory.
+
+### **What you must be able to do**
+
+According to the assignment learning outcomes:
+
+- Understand how client code uses `alloc()`, `dealloc()` and `allocopt()`.
+- Understand the `header` structure and its placement.
+- Trace FIRST_FIT, BEST_FIT and WORST_FIT.
+- Understand how `sbrk()` creates additional memory.
+- Understand splitting and coalescing.
+- Understand how the free list changes during allocation and deallocation.
+
+**Study priority:** Understand the memory-management concepts and trace examples. Do not spend excessive time memorizing the entire implementation.
+
+## **3.2 Assignment 10 — Simple MapReduce**
+
+
+
+Very high difficulty
+
+Critical priority
+
+
+
+**Main objective:** Understand how MapReduce processes data in stages and how multiple threads work together to perform parallel processing.
+
+This assignment combines several important course concepts.
+
+### **A. MapReduce fundamentals**
+
+Understand the three stages:
+
+**1. Map**
+
+Processes input key-value pairs and produces intermediate key-value pairs.
+
+**2. Group by key**
+
+Groups intermediate values that share the same key.
+
+**3. Reduce**
+
+Combines grouped values to produce final output.
+
+You should understand:
+
+- Input key-value pairs.
+- Intermediate key-value pairs.
+- Mapping.
+- Grouping.
+- Reducing.
+- Output key-value pairs.
+- The purpose of each stage.
+- How data moves between stages.
+- How MapReduce can process data in parallel.
+
+### **B. MapReduce implementation**
+
+- Function pointers.
+- Declaring function-pointer variables.
+- Passing function pointers to other functions.
+- Calling functions through pointers.
+- Arrays.
+- Structs.
+- Pointers.
+- Passing different portions of an array to different threads.
+- Thread arguments.
+- Parallel processing.
+- Joining threads.
+
+### **C. POSIX threads**
+
+- `pthread_create()`.
+- `pthread_join()`.
+- Passing arguments to threads.
+- Waiting for multiple threads.
+- Dividing work between threads.
+- Collecting results.
+
+### **D. Synchronization**
+
+- Mutexes.
+- Protecting shared data.
+- Race conditions.
+- Concurrent access.
+- Thread safety.
+- Synchronizing access to shared data structures.
+
+### **What you must be able to do**
+
+The assignment learning outcomes explicitly require you to:
+
+1. Understand the three-stage MapReduce algorithm.
+2. Explain the input, processing and output of each stage.
+3. Analyze an example of MapReduce.
+4. Understand how pointers pass different portions of an array to threads.
+5. Use POSIX threads to create and join threads.
+6. Use POSIX mutexes.
+7. Write, pass and call function pointers.
+
+**Not required:** Understanding the uthash library in detail. The assignment explicitly says it is recommended but not required.
+
+**Study priority:** Very high. A10 combines Threads, Synchronization, pointers, arrays and function pointers. It is one of the most valuable assignments to use for integrated practice.
+
+## **3.3 Assignment 11 — Group Chat Server and Fuzzing Clients**
+
+
+
+Very high difficulty
+
+Critical priority
+
+
+
+**Main objective:** Understand TCP networking, client-server communication, multiple concurrent connections and message protocols.
+
+This is particularly important because it directly connects to Lectures 10 and 11.
+
+### **A. Client-server architecture**
+
+- What is a server?
+- What is a client?
+- How clients establish connections.
+- How servers accept connections.
+- How multiple clients communicate with one server.
+- How the server relays messages.
+- How clients send and receive data.
+
+### **B. TCP networking**
+
+Understand the TCP connection lifecycle:
+
+- Creating a socket.
+- Binding a socket.
+- Listening for connections.
+- Accepting clients.
+- Connecting clients.
+- Sending messages.
+- Receiving messages.
+- Closing sockets.
+
+Know the functions:
+
+- `socket()`
+- `bind()`
+- `listen()`
+- `accept()`
+- `connect()`
+- `send()`
+- `recv()`
+- `close()`
+
+### **C. Handling multiple clients**
+
+- Multiple concurrent connections.
+- Thread-per-client approach.
+- Client disconnection.
+- Managing connected clients.
+- Sending messages to all clients.
+- Message ordering.
+- Handling multiple incoming messages.
+- Concurrent sending and receiving.
+
+### **D. Messaging protocol**
+
+This is an important assignment-specific learning outcome.
+
+You should understand:
+
+- What a protocol is.
+- Why messages need a defined format.
+- Message types.
+- Type 0 messages.
+- Type 1 messages.
+- Message boundaries.
+- Newline termination.
+- Maximum message size.
+- Sender IP address.
+- Sender port number.
+- Network byte order.
+- How the server modifies a received message.
+- How the client interprets a received message.
+
+The protocol uses:
+
+| Field                                       | Size     |
+| ------------------------------------------- | -------- |
+| Message type                                | 1 byte   |
+| Sender IP address (server-to-client type 0) | 4 bytes  |
+| Sender port (server-to-client type 0)       | 2 bytes  |
+| Message content                             | Variable |
+| Newline terminator                          | 1 byte   |
+
+The server adds the sender's IP address and port to type 0 messages before broadcasting them to clients.
+
+Type 1 messages are special termination messages and are exactly two bytes.
+
+### **E. Network address conversion**
+
+- IP address representation.
+- Port representation.
+- Network byte order.
+- Host byte order.
+- Converting addresses into human-readable form.
+- Converting ports into host byte order.
+
+### **F. Important assignment-specific requirements**
+
+The assignment learning outcomes explicitly require you to:
+
+- Understand the messaging protocol.
+- Understand packet structure and packet types.
+- Understand client-server interactions.
+- Understand the TCP connection sequence.
+- Know how to find the remote socket's human-readable IP address and port.
+- Understand handling multiple concurrent TCP connections.
+- Understand sending and receiving messages concurrently.
+- Implement these concepts in C.
+
+**Not required according to the assignment learning outcomes:** Knowing how to use `epoll`.
+
+**Study priority:** Very high. A11 is one of the best resources for practicing actual handwritten networking code.
+
+## **3.4 Assignment 12 — Simple Blockchain**
+
+
+
+High difficulty
+
+High priority
+
+
+
+**Main objective:** Understand blockchain structure, cryptographic hashing, nonces, mining and blockchain verification.
+
+### **A. Blockchain fundamentals**
+
+- What is a blockchain?
+- What is a block?
+- How blocks are linked together.
+- Why blocks store hashes.
+- Previous block hash.
+- Current block hash.
+- Block data.
+- Block index.
+- Timestamp.
+- Nonce.
+
+### **B. Hashing**
+
+- SHA-256.
+- Hashing the block core.
+- Fixed-length hash output.
+- Deterministic hashing.
+- Why changing block data changes its hash.
+- How hashes detect tampering.
+- How blocks are linked through hashes.
+
+### **C. Difficulty and mining**
+
+- What is a difficulty target?
+- What is a nonce?
+- Why nonces are necessary.
+- Why the same block data produces the same hash.
+- How changing the nonce changes the hash.
+- What is mining?
+- How a valid nonce is found.
+- Why mining requires repeated attempts.
+
+### **D. Blockchain verification**
+
+- What does it mean to verify a blockchain?
+- Checking the hash of each block.
+- Checking previous block hashes.
+- Checking the difficulty target.
+- Detecting tampering.
+- Understanding why changing one block affects subsequent blocks.
+
+### **E. OpenSSL**
+
+The assignment requires you to use OpenSSL's `libcrypto` library for SHA-256.
+
+You should understand:
+
+- What OpenSSL is used for in the assignment.
+- What SHA-256 does.
+- How a block's data is passed into the hashing process.
+- How the resulting digest is stored.
+- How hashes are compared.
+- How hashing is used during verification.
+
+### **What you must be able to explain**
+
+The assignment learning outcomes explicitly identify these questions:
+
+1. What is the structure of a blockchain?
+2. Where does the hash of a block appear?
+3. What is the purpose of the hash?
+4. If a block is tampered with, which subsequent blocks are affected?
+5. What is the purpose of the nonce?
+6. What is the difficulty argument?
+7. What is mining?
+8. What algorithm is used to verify the blockchain?
+9. How is OpenSSL's `libcrypto` used for SHA-256?
+
+**Study priority:** High. Focus on the underlying algorithm and how the different components interact, rather than memorizing your entire A12 implementation.
+
+# **4. Lab-by-Lab Analysis**
+
+Your seven labs are useful because they identify the practical skills Brian expects students to develop.
+
+| Lab    | Main subject       | What to understand                                    | Priority |
+| ------ | ------------------ | ----------------------------------------------------- | -------- |
+| Lab 5  | Memory allocation  | FIRST_FIT, BEST_FIT, WORST_FIT, linked lists          | Medium   |
+| Lab 6  | Pair debugging     | Pointers, linked lists, assertions, debugging         | Medium   |
+| Lab 7  | MapReduce          | Map, group, reduce, pointers, arrays                  | High     |
+| Lab 8  | Threading          | Threads, arguments, joining, mutexes, race conditions | Critical |
+| Lab 9  | Socket programming | TCP, sockets, client-server communication             | Critical |
+| Lab 10 | Multiple clients   | Threads, synchronization, concurrent connections      | Critical |
+| Lab 11 | Digital signatures | OpenSSL, public keys, signature verification          | High     |
+
+### **How to use these labs**
+
+You do not need to repeat every lab from scratch.
+
+Instead:
+
+- Use Lab 5 to practise allocation algorithms.
+- Use Lab 6 to refresh linked-list and pointer reasoning.
+- Use Lab 7 to understand the three MapReduce stages.
+- Use Lab 8 to practise thread synchronization.
+- Use Lab 9 to trace TCP client-server communication.
+- Use Lab 10 to understand concurrent clients.
+- Use Lab 11 to understand signature verification.
+
+The highest-value labs for your final are Labs 7–11, with particular emphasis on Labs 8–11.
+
+# **5. Sample Final Exam Analysis**
+
+Actual sample PDF reviewed
+
+The sample final you uploaded is a nine-page exam labelled:
+
+**CMPT 218 Final — Fall 2023**
+
+It was created by another instructor, so it must not be treated as a direct representation of Brian's exam.
+
+However, it is useful because it contains questions about several concepts that overlap directly with your CMPT 201 material.
+
+## **5.1 Sample exam structure**
+
+The sample contains 20 questions.
+
+| Question type | Questions | Marks per question | Total marks |
+| ------------- | --------- | ------------------ | ----------- |
+| Short answer  | 1–15      | 2                  | 30          |
+| Long answer   | 16–20     | 4                  | 20          |
+| **Total**     | **20**    |                    | **50**      |
+
+The exam instructions explicitly emphasize concise answers, with short answers limited to 2–3 sentences.
+
+The long-answer questions also require concise answers and code.
+
+This tells us something useful about preparation: being able to explain a concept clearly and accurately in a few sentences is an important skill to practise.
+
+## **5.2 Detailed question-by-question analysis**
+
+The following table identifies the actual questions and the concepts they test.
+
+| Question | Tested concept                                       | Related CMPT 201 topic |
+| -------- | ---------------------------------------------------- | ---------------------- |
+| Q1       | Hard links versus soft links                         | Files                  |
+| Q2       | CIA security model                                   | Cryptography           |
+| Q3       | Window of validity                                   | Cryptography           |
+| Q4       | Private versus public cryptographic algorithms       | Cryptography           |
+| Q5       | Pipes versus FIFOs                                   | IPC                    |
+| Q6       | File mapping versus anonymous mapping                | IPC                    |
+| Q7       | Purpose of `ftruncate()`                             | IPC                    |
+| Q8       | Buffered versus unbuffered file I/O                  | Files                  |
+| Q9       | Inodes                                               | Files                  |
+| Q10      | Verifying an image has not been modified             | Cryptography           |
+| Q11      | Purpose of `epoll`                                   | Networking             |
+| Q12      | Passive sockets                                      | Networking             |
+| Q13      | Stream versus datagram sockets                       | Networking             |
+| Q14      | Strong collision resistance                          | Cryptography           |
+| Q15      | File offsets                                         | Files                  |
+| Q16      | Synchronizing two threads with semaphores            | Synchronization        |
+| Q17      | Race conditions and possible results                 | Synchronization        |
+| Q18      | Deadlock involving multiple locks                    | Synchronization        |
+| Q19      | Identifying and correcting socket-programming errors | Networking             |
+| Q20      | Creating a process and communicating using a pipe    | IPC                    |
+
+Source: Uploaded Fall 2023 sample final, pages 2–9.&#x20;
+
+final.pdf
+
+
+
+## **5.3 What the sample suggests about important concepts**
+
+Looking at the actual questions, several patterns are worth paying attention to.
+
+### **Pattern 1: Explain differences between related concepts**
+
+Examples:
+
+- Hard links versus soft links.
+- Pipes versus FIFOs.
+- File mapping versus anonymous mapping.
+- Public versus private cryptographic algorithms.
+- Stream sockets versus datagram sockets.
+
+**Preparation requirement:** You should be able to explain the difference between two related concepts without confusing their purposes.
+
+### **Pattern 2: Explain the purpose of a function or mechanism**
+
+Examples:
+
+- Why is `ftruncate()` needed?
+- Why does `epoll` exist?
+- Why does an open file have an offset?
+- What is the purpose of an inode?
+
+**Preparation requirement:** Do not just memorize function names. Understand what problem each function solves.
+
+### **Pattern 3: Reason about concurrent execution**
+
+Questions 16–18 involve:
+
+- Semaphore synchronization.
+- Race conditions.
+- Deadlocks.
+- Lock acquisition order.
+- Possible execution outcomes.
+
+**Preparation requirement:** Practise tracing multiple threads and reasoning about their possible execution orders.
+
+### **Pattern 4: Identify mistakes in C code**
+
+Question 19 provides a socket-programming implementation and asks students to identify four problems and provide fixes.
+
+**Preparation requirement:** You need to recognize incorrect socket initialization, address configuration, connection handling and I/O logic.
+
+### **Pattern 5: Write a complete function or program**
+
+Question 20 requires a parent process and child process to communicate through a pipe.
+
+**Preparation requirement:** Practise writing short C programs and functions without relying on an IDE or compiler.
+
+## **5.4 Sample exam topic distribution**
+
+Sample final: questions by topic
+
+Count of questions classified by their primary concept. These are counts from the other instructor's sample, not predicted Brian Fraser exam weights.
+
+0246CryptographyFilesSynchronizationIPCNetworkingThreads
+
+The sample has a strong emphasis on short conceptual questions, plus five longer application questions.
+
+Notice that synchronization, IPC and networking appear in the longer questions, while cryptography and files appear heavily in short answers.
+
+This is a useful practice guide, but we must not use these numbers as predicted marks for Brian's exam.
+
+## **5.5 Most important lessons from the sample**
+
+Based on the actual questions, I would prioritize these types of practice:
+
+1. Comparing related concepts.
+2. Explaining the purpose of system calls.
+3. Tracing thread execution.
+4. Identifying race conditions.
+5. Identifying deadlocks.
+6. Writing semaphore operations in the correct order.
+7. Finding errors in socket code.
+8. Writing short programs using pipes.
+9. Explaining cryptographic properties.
+10. Explaining file-system concepts.
+
+**Important exam-style detail:** The sample explicitly penalizes unnecessarily verbose answers. You should practise giving precise answers that directly address what the question asks.
+
+# **6. Difficulty Analysis and Topic Prioritization**
+
+This section combines the lecture material, assignment learning outcomes, labs and sample exam.
+
+The difficulty ratings are my estimates based on:
+
+- Number of concepts.
+- Conceptual complexity.
+- Amount of C programming involved.
+- Dependencies on earlier material.
+- Amount of practice needed to become comfortable.
+- The kinds of questions demonstrated in the sample exam.
+
+These are not professor-provided difficulty ratings.
+
+## **6.1 Topic difficulty table**
+
+| Topic             | Conceptual difficulty | Programming difficulty | Overall |
+| ----------------- | --------------------- | ---------------------- | ------- |
+| Threads           | 7/10                  | 7/10                   | 7/10    |
+| Synchronization   | 9/10                  | 9/10                   | 9/10    |
+| Files             | 7/10                  | 7/10                   | 7/10    |
+| Networking        | 9/10                  | 9/10                   | 9/10    |
+| IPC               | 8/10                  | 8/10                   | 8/10    |
+| Cryptography      | 7/10                  | 6/10                   | 7/10    |
+| A9 Memory Manager | 8/10                  | 8/10                   | 8/10    |
+| A10 MapReduce     | 9/10                  | 9/10                   | 9/10    |
+| A11 Group Chat    | 9/10                  | 9/10                   | 9/10    |
+| A12 Blockchain    | 7/10                  | 7/10                   | 7/10    |
+
+## **6.2 Topic priority ranking**
+
+**Tier 1 — Critical**
+
+Highest priority
+
+**1. Synchronization**
+
+Requires a strong understanding of thread interleaving, mutexes, semaphores, condition variables and deadlocks.
+
+**2. Networking**
+
+Requires understanding the socket lifecycle, TCP communication, IPv4 structures and concurrent clients.
+
+**3. IPC**
+
+Requires understanding pipes, FIFOs, file descriptors, memory mapping and shared memory.
+
+**4. Threads**
+
+Provides the foundation for synchronization and MapReduce.
+
+**Tier 2 — High priority**
+
+**5. Files and File Systems**
+
+A broad section with multiple system calls, file descriptors, buffering, offsets and filesystem structures.
+
+**6. Cryptography**
+
+Requires understanding hashes, encryption, signatures, certificates and verification.
+
+**Tier 3 — Assignment-specific preparation**
+
+**7. A9 Memory Manager**
+
+Focus on allocation algorithms, splitting, coalescing and free lists.
+
+**8. A10 MapReduce**
+
+Focus on the three stages, function pointers, threads and mutexes.
+
+**9. A11 Group Chat**
+
+Focus on the TCP lifecycle, message protocol and multiple clients.
+
+**10. A12 Blockchain**
+
+Focus on hashing, nonces, difficulty and verification.
+
+The assignment topics should not be considered optional or less examinable. Tier 3 means that their preparation can be integrated with the relevant lecture topics rather than treated as entirely separate study units.
+
+## **6.3 Highest-value concepts to master**
+
+If you are short on time, these are the concepts I would be particularly careful not to leave until the end.
+
+| Concept                            | Why it matters                             |
+| ---------------------------------- | ------------------------------------------ |
+| Thread creation and joining        | Foundation for multithreading              |
+| Race conditions                    | Important synchronization concept          |
+| Mutexes                            | Essential for protecting shared data       |
+| Semaphores                         | Explicitly tested in sample Q16            |
+| Deadlocks                          | Explicitly tested in sample Q18            |
+| File descriptors                   | Foundation for file I/O, sockets and pipes |
+| File offsets                       | Explicitly tested in sample Q15            |
+| Inodes and links                   | Explicitly tested in sample Q1 and Q9      |
+| TCP socket sequence                | Essential A11 learning outcome             |
+| `accept()` and `connect()`         | Core client-server operations              |
+| IPv4 address structures            | Important networking programming knowledge |
+| Pipes and `dup2()`                 | Explicitly tested in sample Q20            |
+| `mmap()` and shared memory         | Explicitly tested in sample Q6–Q7          |
+| Hashing and collisions             | Important cryptographic foundations        |
+| Digital signatures                 | Important Lab 11 learning outcome          |
+| Nonces and blockchain verification | Important A12 learning outcomes            |
+
+# **7. Dependencies and Recommended Learning Order**
+
+This is one of the most important parts of the course analysis.
+
+You should not study all six sections independently or randomly. Several topics depend on concepts from earlier sections.
+
+## **7.1 Prerequisite knowledge**
+
+Before beginning the main material, you should have a basic understanding of the following.
+
+| Prerequisite           | Why it is needed                             |
+| ---------------------- | -------------------------------------------- |
+| C pointers             | Used throughout the course                   |
+| C structs              | Used in pthreads, sockets and memory mapping |
+| Arrays                 | Used in MapReduce and networking             |
+| Function pointers      | Required for A10                             |
+| Double pointers        | Useful for arguments and memory manipulation |
+| Dynamic memory         | Needed for A9 and other programming          |
+| Linked lists           | Required for A9                              |
+| Processes and `fork()` | Required for IPC                             |
+| File descriptors       | Required for Files, Networking and IPC       |
+| Basic system calls     | Required throughout                          |
+
+You do not need to become an expert in all these topics before starting.
+
+Instead, learn each prerequisite when it becomes necessary.
+
+## **7.2 Topic dependency map**
+
+**C foundations**
+
+Pointers · structs · arrays · functions · memory
+
+**Threads**
+
+Thread creation · arguments · joining · shared memory
+
+**Synchronization**
+
+Mutexes · semaphores · condition variables · deadlocks
+
+**Files and File Descriptors**
+
+open · read · write · close · file offsets
+
+**Networking**
+
+Sockets · TCP · IPv4 · clients
+
+**IPC**
+
+Pipes · FIFOs · shared memory
+
+**Cryptography**
+
+Hashing · encryption · signatures · verification
+
+The diagram shows a recommended learning structure, not a strict prerequisite graph. For example, cryptography can be learned independently of networking.
+
+## **7.3 Recommended learning sequence**
+
+I recommend this exact order:
+
+| Order | Topic               | Reason                                           |
+| ----- | ------------------- | ------------------------------------------------ |
+| 1     | C foundations       | Refresh necessary programming skills             |
+| 2     | Threads             | Foundation for concurrency                       |
+| 3     | Synchronization     | Builds directly on threads                       |
+| 4     | Files               | Establishes file descriptor knowledge            |
+| 5     | Networking          | Uses file descriptors and C structures           |
+| 6     | IPC                 | Applies processes, file descriptors and memory   |
+| 7     | Cryptography        | Relatively independent                           |
+| 8     | A9–A12 integration  | Reinforces assignment-specific learning outcomes |
+| 9     | Mixed exam practice | Tests retention and application                  |
+
+**One adjustment:** We should integrate A10 immediately after Threads and Synchronization, A11 after Networking, A9 during the C/memory review, and A12 during Cryptography.
+
+This will reduce unnecessary repetition.
+
+# **8. Assessment of Your Current Knowledge and Learning Gaps**
+
+You stated that you have not attended classes or kept up with the course and need to start from zero.
+
+For planning purposes, we will assume that you need to learn all examinable topics from the beginning.
+
+However, we should distinguish between:
+
+- Material you have never properly learned.
+- Material you recognize but cannot explain.
+- Material you understand conceptually but cannot implement.
+- Material you can solve independently.
+
+These are different levels of understanding.
+
+## **8.1 Initial knowledge assessment**
+
+| Area            | Starting assumption | What we need to establish          |
+| --------------- | ------------------- | ---------------------------------- |
+| C foundations   | Needs refreshing    | Pointers, structs, functions       |
+| Threads         | Not mastered        | Creation, joining, arguments       |
+| Synchronization | Not mastered        | Locks, semaphores, race conditions |
+| Files           | Not mastered        | File descriptors and I/O           |
+| Networking      | Not mastered        | TCP, sockets, address structures   |
+| IPC             | Not mastered        | Pipes and shared memory            |
+| Cryptography    | Not mastered        | Hashing and signatures             |
+| A9              | Not mastered        | Allocation algorithms              |
+| A10             | Not mastered        | MapReduce and threads              |
+| A11             | Not mastered        | Client-server programming          |
+| A12             | Not mastered        | Blockchain and SHA-256             |
+
+## **8.2 Likely areas of difficulty**
+
+Based on the course structure, the areas most likely to require extra attention are:
+
+**1. Understanding unfamiliar C code**
+
+You will need to read code and understand what each function is doing, even if you did not write it yourself.
+
+**2. Tracing execution**
+
+You need to reason about:
+
+- What happens first.
+- What happens next.
+- Which thread executes.
+- Which process receives information.
+- How shared data changes.
+
+**3. Understanding pointers and arguments**
+
+A lot of systems programming depends on correctly passing information through pointers, including pointers to structs and pointers to pointers.
+
+**4. Memorizing the purpose and order of system calls**
+
+For example, knowing that a TCP server uses `socket()`, `bind()`, `listen()` and `accept()` is not enough. You must understand why each call is necessary and what happens if the sequence is incorrect.
+
+**5. Writing C code without assistance**
+
+This will require dedicated handwritten practice.
+
+## **8.3 How we should measure your understanding**
+
+Every topic should be evaluated using four levels:
+
+| Level                           | Requirement                                          |
+| ------------------------------- | ---------------------------------------------------- |
+| Level 1 — Recognition           | Recognize terminology and explain basic definitions  |
+| Level 2 — Understanding         | Explain how and why something works                  |
+| Level 3 — Application           | Solve unfamiliar problems and trace code             |
+| Level 4 — Independent execution | Write correct C code and answer exam-style questions |
+
+We should aim for Level 4 in the major programming topics and at least Level 3 in conceptual topics.
+
+Reading lecture slides alone does not count as mastering a topic.
+
+# **9. Estimated Study-Time Requirements**
+
+You have approximately nine days between December 6 and your CMPT 201 exam on December 15.
+
+You also have two other finals, which means CMPT 201 cannot consume all your available study time.
+
+The following is an estimate of the focused study time needed for CMPT 201 alone.
+
+## **9.1 Topic-by-topic time allocation**
+
+| Study area                            | Estimated hours |
+| ------------------------------------- | --------------- |
+| C foundations and prerequisite review | 2               |
+| Threads                               | 2.5             |
+| Synchronization                       | 4               |
+| Files and File Systems                | 3               |
+| Networking                            | 4               |
+| IPC                                   | 3               |
+| Cryptography                          | 2.5             |
+| A9–A12 integrated assignment review   | 3               |
+| Exam-style questions and mock exam    | 4               |
+| **Total**                             | **28 hours**    |
+
+Estimated CMPT 201 study requirement
+
+# **28 hours**
+
+Focused study time, excluding breaks.
+
+**Suggested allocation**
+
+Learning concepts\
+**12 hours**
+
+Understanding assignments and code\
+**7 hours**
+
+Active recall and practice\
+**5 hours**
+
+Exam simulation and final review\
+**4 hours**
+
+This is an initial target, not a guarantee that 28 hours will be enough. If diagnostic questions reveal significant difficulties, we should allocate more time to those areas.
+
+## **9.2 How study time should be distributed**
+
+I recommend the following proportions:
+
+- 40% learning concepts.
+- 25% studying examples and assignment applications.
+- 20% answering practice questions.
+- 15% reviewing mistakes and testing retention.
+
+Do not spend the entire day reading slides.
+
+A good study session should include learning something, applying it, and testing whether you can remember it without looking at the notes.
+
+# **10. Recommended Study Method**
+
+Because you are starting from the beginning, the way you study will matter just as much as the amount of time you spend studying.
+
+I recommend using the following approach for every lecture topic.
+
+## **10.1 The five-stage learning method**
+
+1. **Stage 1 — Learn the fundamentals**
+
+   Start with the lecture slides. Understand terminology, definitions and the purpose of each concept.
+
+   Do not move on until you can explain the basic ideas in your own words.
+2. **Stage 2 — Understand examples**
+
+   Examine lecture examples and assignment code.
+
+   Trace the code step by step and understand what each function does.
+3. **Stage 3 — Practise application**
+
+   Solve small problems involving the topic.
+
+   Examples include tracing thread execution, choosing allocation algorithms and identifying networking errors.
+4. **Stage 4 — Active recall**
+
+   Close your notes and answer questions without assistance.
+
+   Test definitions, comparisons, system calls and explanations.
+5. **Stage 5 — Exam simulation**
+
+   Practise multiple-choice questions, short answers and handwritten C programming problems.
+
+   Review every mistake and repeat questions involving weak areas.
+
+## **10.2 How AI should help you study**
+
+For CMPT 201, I recommend using AI in several different ways.
+
+| Study activity  | What AI should do                               |
+| --------------- | ----------------------------------------------- |
+| Teaching        | Explain concepts from the beginning             |
+| Simplification  | Break down complicated systems concepts         |
+| Code tracing    | Show code and ask you to predict its behaviour  |
+| Multiple choice | Ask progressively harder questions              |
+| Short answer    | Test your ability to explain concepts concisely |
+| Programming     | Give you C programming problems to solve        |
+| Debugging       | Identify logical mistakes in your reasoning     |
+| Revision        | Revisit previously missed concepts              |
+| Mock exams      | Simulate handwritten exam conditions            |
+
+### **Specific practice formats**
+
+**Multiple-choice practice**
+
+- Five questions at a time.
+- One question at a time.
+- Start with basic questions.
+- Gradually increase difficulty.
+- Explain incorrect answers.
+- Revisit concepts you struggle with.
+
+**Code-tracing practice**
+
+- Present a C code snippet.
+- Ask you to determine the output or behaviour.
+- Make you explain your reasoning.
+- Increase complexity as you improve.
+
+**Short-answer practice**
+
+- Give you questions similar to the Fall 2023 sample.
+- Require concise answers.
+- Grade your explanations.
+- Identify missing concepts.
+
+**C programming practice**
+
+- Give you a programming requirement.
+- Ask you to write the function yourself.
+- Do not immediately show the solution.
+- Review correctness, logic and C syntax.
+- Gradually increase the complexity.
+
+**Mock examination**
+
+- Include all six examinable lecture topics.
+- Include assignment-specific knowledge.
+- Include multiple-choice, short-answer and programming questions.
+- Require you to work without notes.
+- Grade your answers and identify weaknesses.
+
+# **11. Exam Preparation Considerations**
+
+There are several important details from Brian's exam instructions that should influence your preparation.
+
+## **11.1 The reference sheet**
+
+You will receive a reference sheet containing system-call and library function prototypes.
+
+It includes:
+
+- pthread functions.
+- Mutexes.
+- Condition variables.
+- Semaphores.
+- Read-write locks.
+- Unbuffered I/O.
+- Standard C I/O.
+- Networking.
+- IPC.
+- General C functions.
+
+This is helpful because you do not need to memorize every provided function prototype.
+
+However, you must understand:
+
+- What each function does.
+- What its arguments represent.
+- When to use it.
+- What order functions should be called in.
+- How the functions work together.
+
+## **11.2 Handwritten programming**
+
+This deserves special attention.
+
+You will not have access to a computer, compiler or debugger.
+
+Therefore, practise writing:
+
+- Thread functions.
+- Mutex-protected critical sections.
+- Semaphore synchronization.
+- File I/O functions.
+- TCP server and client code.
+- Pipe communication.
+- Shared-memory setup.
+- Basic cryptographic verification logic.
+
+You should also practise identifying mistakes in code without running it.
+
+## **11.3 Office hours**
+
+Your professor has provided additional office hours:
+
+| Date        | Time           | Location  |
+| ----------- | -------------- | --------- |
+| December 9  | 10 AM–11:30 AM | SRYE 5102 |
+| December 9  | 12 PM–2 PM     | SRYE 5102 |
+| December 14 | 10 AM–11:30 AM | SRYE 4103 |
+| December 14 | 12 PM–2 PM     | SRYE 4103 |
+
+There is also an additional TA session on December 10, 12 PM–2 PM.
+
+These are valuable opportunities to clarify difficult concepts, especially synchronization and networking.
+
+## **11.4 Exam-day rules**
+
+- Arrive on time.
+- Bring your student ID.
+- Bring writing materials.
+- No calculators or electronic devices.
+- You cannot leave during the first 60 minutes or final 30 minutes.
+- You have 180 minutes, although the exam is designed for approximately 120 minutes.
+
+You should practise completing questions efficiently and leaving time to review your answers.
+
+## **11.5 Passing requirement**
+
+Your professor has a special requirement:
+
+You must achieve an overall passing grade on the weighted average of your midterms and final to obtain a clear pass (C- or better).
+
+This means your final exam performance matters beyond simply collecting marks toward your course total.
+
+# **12. Final Course Assessment**
+
+# **CMPT 201**
+
+Systems Programming · Fall 2026 · Brian Fraser
+
+Material volume
+
+**High**
+
+Overall difficulty
+
+**High**
+
+Programming requirements
+
+**High**
+
+Conceptual requirements
+
+**High**
+
+Primary exam focus
+
+**Weeks 7–12**
+
+Additional examinable work
+
+**A9–A12**
+
+# **28 hours**
+
+Initial estimated focused study requirement
+
+**Highest-priority topics**
+
+1. Synchronization
+2. Networking
+3. IPC
+4. Threads
+5. Files
+6. Cryptography
+
+   **Most important assignments**
+
+- A10 — MapReduce
+- A11 — Group Chat
+- A9 — Memory Manager
+- A12 — Blockchain
+
+## **13. Final Conclusions and Planning Recommendations**
+
+CMPT 201 is a broad systems-programming course that requires you to understand operating-system mechanisms and apply them using C.
+
+The biggest challenge is that the topics are interconnected.
+
+For example:
+
+- Threads lead into synchronization.
+- Synchronization is applied in MapReduce.
+- File descriptors are used in file I/O, networking and pipes.
+- Networking builds on socket programming and C structures.
+- IPC combines processes, file descriptors and memory.
+- Cryptography connects hashing, digital signatures and blockchain verification.
+
+The most effective preparation will therefore be learning concepts in dependency order and repeatedly applying them through exam-style questions.
+
+### **Final recommendations for the overall three-course study roadmap**
+
+When we combine CMPT 201 with CMPT 307 and STAT 271, the schedule should:
+
+1. Prioritize the earliest exam, CMPT 307 on December 10.
+2. Allocate sufficient time to CMPT 201 before December 15.
+3. Continue preparing for STAT 271, whose exam is December 16.
+4. Give more time to difficult topics rather than distributing study time equally.
+5. Include cumulative revision so earlier material is not forgotten.
+6. Include handwritten programming practice for CMPT 201.
+7. Include actual mock-exam sessions.
+8. Maintain 6–8 hours of sleep.
+9. Spread study sessions throughout the day with breaks.
+10. Reserve time on each exam day for light revision rather than introducing major new topics.
+
+**One final consideration:** You have a particularly compressed exam period. We should not attempt to master every course simultaneously from morning to night. The overall roadmap needs to allocate time strategically based on exam proximity, material volume and your progress.
+
+**CMPT 201 analysis completed**
+
+This analysis is ready to be used as the CMPT 201 course reference when constructing your combined three-course study roadmap.
+
+Source basis: your uploaded course ZIP, professor-provided examination instructions, assignment learning outcomes, labs, lecture slides and Fall 2023 sample final.
