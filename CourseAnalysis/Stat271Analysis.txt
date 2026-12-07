@@ -1,0 +1,931 @@
+# **Course 2: STAT 271 — Complete Course Analysis**
+
+
+
+Materials reviewed
+
+Final: December 16, 2026
+
+
+
+**Course:** STAT 271 — Probability and Statistics for Computing Science\
+**Professor:** Dr. Wei (Becky) Lin\
+**University:** Simon Fraser University\
+**Final examination:** Wednesday, December 16, 2026, 12:00 PM–3:00 PM\
+**Time available until exam:** 10 days, starting December 6.
+
+I reviewed the contents of your ZIP file, including:
+
+- All lecture slides relevant to Weeks 3–12.
+- Parameter Estimation lecture slides.
+- Week 10 hypothesis-testing examples.
+- Week 11 linear regression.
+- Week 12 ANOVA.
+- The practice final examination and its formula pages.
+- Both versions of Midterm 1.
+- Midterm 2 and its solutions.
+- Problem Sets 1–13 and their solutions.
+- Tutorial materials 1–10.
+- Practice problem collections for Weeks 5–8 and Weeks 9–13.
+
+I will use your professor's final-exam announcement as the authority for exam coverage, and the practice exam as the primary reference for question structure and difficulty.
+
+# **1. Final Examination Structure**
+
+## **Official examination information**
+
+| Category           | Details                                                               |
+| ------------------ | --------------------------------------------------------------------- |
+| Date               | Wednesday, December 16, 2026                                          |
+| Time               | 12:00 PM–3:00 PM                                                      |
+| Duration           | 3 hours                                                               |
+| Location           | Central Gym, Side B                                                   |
+| Questions          | 12 questions                                                          |
+| Format             | True/False and short answer                                           |
+| Proof questions    | None                                                                  |
+| Calculator         | Non-graphing, non-programmable                                        |
+| Formula sheet      | Last two pages of practice exam, printed and checked by instructor/TA |
+| Maximum exam score | 100 marks                                                             |
+
+**Important:** The practice exam indicates 104 available marks, including bonus marks, with the score capped at 100.
+
+The professor explicitly states:
+
+1. Final coverage is Weeks 3–12.
+2. PCA is included, but you only need to understand and solve the relevant practice-exam question.
+3. You must attempt the practice final.
+4. You must review both midterms.
+5. You must review the assignment due December 6.
+6. Worked examples from Weeks 7–12 deserve particular attention.
+
+**Important distinction:** Although the practice exam contains general instructions about a closed-book exam, your professor's final-exam announcement explicitly permits you to print the final two formula pages and bring them after they have been checked.
+
+## **Practice final: marks distribution**
+
+The following is the structure of the supplied practice exam.
+
+| Question | Main topic                                                 | Marks |
+| -------- | ---------------------------------------------------------- | ----- |
+| Q1       | True/False across multiple topics                          | 6     |
+| Q2       | Chebyshev's inequality and sample means                    | 4     |
+| Q3       | Probability approximations, CI interpretation, PCA         | 10    |
+| Q4       | Confidence intervals and exponential distributions         | 5     |
+| Q5       | Poisson processes                                          | 5     |
+| Q6       | Normal distributions, sample means, binomial probabilities | 10    |
+| Q7       | MLE, method of moments, consistency                        | 10    |
+| Q8       | Transformations of random variables and expectation        | 10    |
+| Q9       | One-way ANOVA                                              | 12    |
+| Q10      | Multiple linear regression                                 | 8     |
+| Q11      | Hypothesis testing, rejection regions, Type II error       | 10    |
+| Q12      | Joint PDFs and conditional probability                     | 10    |
+
+**What the mark distribution tells us**
+
+# **100 marks**
+
+Practice exam marks before the professor's bonus-mark cap is applied.
+
+The exam is not dominated by one single topic. You need broad coverage across probability, distributions, estimation, inference, and statistical models.
+
+# **2. Complete List of Examinable Topics**
+
+This is the main topic inventory. It follows the lecture materials and the professor's stated final coverage.
+
+Difficulty ratings are my estimates of the learning and problem-solving effort required, not official professor ratings.
+
+## **Week 3 — Random Variables and CDFs**
+
+**Lecture:** Chapter 4, Part 1
+
+| Topic                         | What you need to understand                               | Difficulty  |
+| ----------------------------- | --------------------------------------------------------- | ----------- |
+| Random variables              | Definition and range of a random variable                 | Easy        |
+| Discrete vs. continuous RVs   | Distinguishing the two types                              | Easy        |
+| PMF                           | Calculating probabilities for discrete variables          | Easy–Medium |
+| PDF                           | Understanding probability density functions               | Medium      |
+| CDF                           | Calculating and interpreting cumulative probabilities     | Medium      |
+| PMF/PDF and CDF relationships | Converting between distributions and cumulative functions | Medium      |
+| Expected value                | Calculating the mean of a random variable                 | Medium      |
+| Functions of random variables | Finding expectations of transformed variables             | Medium      |
+
+**Important skills:**
+
+- Identify whether a random variable is discrete or continuous.
+- Construct a PMF from probability information.
+- Determine probabilities using a CDF.
+- Obtain a PDF by differentiating a CDF.
+- Understand that a continuous random variable has zero probability at any individual point.
+- Calculate expected values.
+
+## **Week 4 — Jointly Distributed Random Variables**
+
+**Lecture:** Chapter 4, Part 2
+
+| Topic                     | What you need to understand                               | Difficulty  |
+| ------------------------- | --------------------------------------------------------- | ----------- |
+| Joint distributions       | Joint PMF, PDF and CDF                                    | Medium      |
+| Marginal distributions    | Obtaining marginal distributions from joint distributions | Medium–Hard |
+| Conditional distributions | Finding conditional PMFs and PDFs                         | Hard        |
+| Conditional probability   | Calculating probabilities given another variable          | Hard        |
+| Independence              | Determining whether two random variables are independent  | Medium–Hard |
+| Integration bounds        | Identifying the correct region of integration             | Hard        |
+
+**Important skills:**
+
+- Obtain marginal PMFs by summation.
+- Obtain marginal PDFs by integration.
+- Calculate conditional PDFs using the joint and marginal PDFs.
+- Calculate conditional probabilities.
+- Recognize independence.
+- Correctly identify integration regions from inequalities.
+
+High priority
+
+Joint distributions are particularly important because they appear in the practice final's Question 12 and in Midterm 1.
+
+## **Week 5 — Variance, Covariance and Conditional Moments**
+
+**Lecture:** Chapter 4, Part 3
+
+| Topic                       | What you need to understand                           | Difficulty  |
+| --------------------------- | ----------------------------------------------------- | ----------- |
+| Variance                    | Definition and calculation                            | Medium      |
+| Variance identities         | Using \\(E(X^2)-[E(X)]^2\\)                           | Medium      |
+| Covariance                  | Calculating relationships between two variables       | Medium–Hard |
+| Correlation                 | Understanding and interpreting correlation            | Medium      |
+| Variance of sums            | Applying covariance when adding/subtracting variables | Medium–Hard |
+| Conditional expectation     | Expected value given another variable                 | Hard        |
+| Conditional variance        | Variance given another variable                       | Hard        |
+| Law of iterated expectation | \\(E(X)=E[E(X\mid Y)]\\)                              | Hard        |
+| Law of total variance       | Decomposing variance using conditional variance       | Hard        |
+
+**Important skills:**
+
+- Calculate variance using the second moment.
+- Calculate covariance and correlation.
+- Use independence to simplify calculations.
+- Apply the law of iterated expectation.
+- Apply the law of total variance.
+
+These concepts are essential prerequisites for later topics, particularly compound Poisson problems.
+
+## **Week 6 — Common Distributions I**
+
+**Lecture:** Chapter 5, Part 1
+
+| Topic                                | What you need to understand                          | Difficulty  |
+| ------------------------------------ | ---------------------------------------------------- | ----------- |
+| Bernoulli distribution               | Single success/failure trial                         | Easy        |
+| Binomial distribution                | Number of successes in independent trials            | Medium      |
+| Poisson distribution                 | Number of events in a fixed interval                 | Medium      |
+| Binomial approximations              | Approximating binomial probabilities                 | Medium–Hard |
+| Poisson properties                   | Reproductive and classification/splitting properties | Medium–Hard |
+| Normal distribution                  | Mean, variance and probability calculations          | Medium      |
+| Standard normal distribution         | Standardization using Z-scores                       | Medium      |
+| Linear transformations               | Distribution of transformed normal variables         | Medium–Hard |
+| Sums of independent normal variables | Finding distributions of sums and differences        | Hard        |
+
+**Important skills:**
+
+- Recognize which distribution applies to a word problem.
+- Calculate binomial and Poisson probabilities.
+- Determine when a Poisson approximation is appropriate.
+- Determine when a normal approximation is appropriate.
+- Standardize normal variables.
+- Find distributions of sums and differences of independent normal variables.
+
+## **Week 7 — Common Distributions II**
+
+**Lecture:** Chapter 5, Part 2
+
+| Topic                         | What you need to understand                             | Difficulty  |
+| ----------------------------- | ------------------------------------------------------- | ----------- |
+| Exponential distribution      | PDF, CDF, mean and variance                             | Medium      |
+| Memoryless property           | Conditional probabilities involving elapsed time        | Medium–Hard |
+| Minimum of exponential RVs    | Distribution of the minimum of independent exponentials | Hard        |
+| Scaling exponential variables | Understanding how transformations change the rate       | Medium      |
+| Poisson processes             | Number of arrivals over a time interval                 | Medium      |
+| Interarrival times            | Waiting time between events                             | Medium–Hard |
+| Arrival times                 | Time until the nth event                                | Hard        |
+| Gamma distribution            | Parameters, mean and variance                           | Medium–Hard |
+| Chi-square distribution       | Properties and degrees of freedom                       | Medium–Hard |
+| Multivariate normal           | Basic properties and interpretation                     | Medium      |
+
+**Important skills:**
+
+- Convert between exponential mean and rate.
+- Apply the memoryless property.
+- Calculate probabilities involving waiting times.
+- Determine the distribution of the minimum of independent exponential variables.
+- Work with Poisson arrival counts and interarrival times.
+- Understand the relationship between Poisson and exponential distributions.
+- Recognize chi-square distributions and degrees of freedom.
+
+Very high priority
+
+Weeks 6–7 contain several recurring problem types in Midterm 2 and the practice final.
+
+## **Week 8 — Sampling Distributions and CLT**
+
+**Lecture:** Chapter 6
+
+| Topic                                    | What you need to understand                        | Difficulty  |
+| ---------------------------------------- | -------------------------------------------------- | ----------- |
+| Sampling distributions                   | Distribution of a statistic                        | Medium      |
+| Sample mean                              | Mean and variance of the sample mean               | Medium      |
+| Central Limit Theorem                    | Normal approximation for sample means              | Medium–Hard |
+| Sample size                              | Determining whether a sample is sufficiently large | Medium      |
+| Binomial approximations                  | Normal and Poisson approximations                  | Medium–Hard |
+| Sample variance                          | Definition and properties of \\(S^2\\)             | Medium      |
+| Unbiasedness of sample variance          | Why \\(S^2\\) estimates population variance        | Medium      |
+| Normal sampling distributions            | Distribution of sample mean and variance           | Hard        |
+| Chi-square sampling distribution         | Distribution involving sample variance             | Hard        |
+| Independence of sample mean and variance | Important normal-population property               | Hard        |
+| Finite population sampling               | Basic sampling considerations                      | Medium      |
+
+**Important skills:**
+
+- Calculate the mean and variance of a sample mean.
+- Apply the CLT.
+- Use Chebyshev's inequality to determine sample size.
+- Approximate binomial probabilities.
+- Understand the distribution of sample variance.
+- Use chi-square distributions involving sample variance.
+
+## **Parameter Estimation — Chapter 7**
+
+**Lecture:** Parameter Estimation UPDATED
+
+This is one of the most important sections of the course.
+
+| Topic                               | What you need to understand                                  | Difficulty  |
+| ----------------------------------- | ------------------------------------------------------------ | ----------- |
+| Estimators and estimates            | Difference between an estimator and an estimate              | Easy        |
+| Point estimation                    | Estimating unknown parameters                                | Medium      |
+| Method of Moments (MME)             | Constructing estimators using moments                        | Medium–Hard |
+| Maximum Likelihood Estimation (MLE) | Constructing and maximizing likelihood functions             | Hard        |
+| Likelihood functions                | Building likelihoods from independent observations           | Hard        |
+| Log-likelihood                      | Simplifying likelihood calculations                          | Medium–Hard |
+| Unbiasedness                        | Checking whether an estimator has the correct expected value | Medium–Hard |
+| Consistency                         | Understanding convergence of estimators                      | Hard        |
+| Confidence intervals                | Constructing intervals for unknown parameters                | Hard        |
+| Z-intervals                         | Confidence intervals when population variance is known       | Medium      |
+| t-intervals                         | Confidence intervals when population variance is unknown     | Medium–Hard |
+| One-sided confidence intervals      | Upper and lower confidence bounds                            | Medium–Hard |
+| Variance confidence intervals       | Using chi-square distributions                               | Hard        |
+
+**Important skills:**
+
+- Construct a likelihood function.
+- Take logarithms and differentiate.
+- Solve for the MLE.
+- Calculate an MME.
+- Explain or demonstrate unbiasedness and consistency.
+- Determine the correct critical value for confidence intervals.
+- Construct confidence intervals using normal, t and chi-square distributions.
+
+Very high priority
+
+Question 7 of the practice final directly tests MLE, MME and consistency for a Poisson distribution.
+
+## **Week 10 — Hypothesis Testing**
+
+**Lecture:** Chapter 8
+
+| Topic                            | What you need to understand                              | Difficulty  |
+| -------------------------------- | -------------------------------------------------------- | ----------- |
+| Null hypothesis                  | Formulating \\(H_0\\)                                    | Easy–Medium |
+| Alternative hypothesis           | Formulating \\(H_a\\)                                    | Easy–Medium |
+| Test statistics                  | Constructing test statistics                             | Medium      |
+| Significance level               | Understanding \\(\alpha\\)                               | Medium      |
+| P-values                         | Calculating and interpreting evidence                    | Medium      |
+| One-sample Z-test                | Testing a population mean with known variance            | Medium      |
+| One-sample t-test                | Testing a population mean with unknown variance          | Medium–Hard |
+| One-sided tests                  | Left-tailed and right-tailed tests                       | Medium      |
+| Two-sided tests                  | Two-tailed tests                                         | Medium      |
+| Rejection regions                | Finding critical boundaries                              | Hard        |
+| Type I error                     | Probability of rejecting a true null hypothesis          | Medium      |
+| Type II error                    | Probability of failing to reject a false null hypothesis | Hard        |
+| Statistical power                | Understanding \\(1-\beta\\)                              | Medium–Hard |
+| Confidence intervals and testing | Connecting confidence intervals to hypothesis tests      | Hard        |
+
+**Important skills:**
+
+- Identify the correct test.
+- Formulate hypotheses.
+- Calculate a test statistic.
+- Determine the rejection region.
+- Make a decision using critical values or p-values.
+- Write conclusions in context.
+- Calculate Type II error probabilities.
+- Understand how significance level affects errors and power.
+
+Very high priority
+
+Question 11 is a substantial hypothesis-testing problem, including a rejection region and Type II error calculation.
+
+## **Week 11 — Linear Regression**
+
+**Lecture:** Chapter 9
+
+| Topic                      | What you need to understand                     | Difficulty  |
+| -------------------------- | ----------------------------------------------- | ----------- |
+| Simple linear regression   | Relationship between one predictor and response | Medium      |
+| Regression model           | Understanding the regression equation           | Medium      |
+| Least squares              | How regression coefficients are estimated       | Medium–Hard |
+| Regression coefficients    | Interpreting intercept and slope                | Medium      |
+| Fitted regression line     | Constructing and interpreting predictions       | Medium      |
+| Residuals                  | Calculating prediction errors                   | Easy–Medium |
+| SSE                        | Sum of squared errors                           | Medium      |
+| R-squared                  | Proportion of variation explained               | Medium      |
+| Adjusted R-squared         | Understanding its purpose and calculation       | Medium–Hard |
+| Multiple linear regression | Models with multiple predictors                 | Hard        |
+| Regression output          | Interpreting software summaries                 | Medium–Hard |
+| Significance of predictors | Interpreting coefficient tests and p-values     | Medium–Hard |
+| Multicollinearity          | Understanding relationships between predictors  | Medium–Hard |
+| Residual variance          | Estimating error variance                       | Medium      |
+
+**Important skills:**
+
+- Write a fitted regression equation.
+- Predict a response value.
+- Calculate residuals.
+- Interpret regression coefficients.
+- Identify statistically significant predictors.
+- Calculate R-squared and adjusted R-squared.
+- Interpret regression summaries.
+
+## **Week 12 — ANOVA**
+
+**Lecture:** Chapter 10
+
+| Topic                     | What you need to understand                   | Difficulty  |
+| ------------------------- | --------------------------------------------- | ----------- |
+| Purpose of ANOVA          | Comparing multiple population means           | Easy–Medium |
+| Null hypothesis           | All group means are equal                     | Easy        |
+| Alternative hypothesis    | Not all group means are equal                 | Easy        |
+| Grand mean                | Overall weighted average                      | Medium      |
+| Between-group variation   | SSB                                           | Medium      |
+| Within-group variation    | SSW                                           | Medium      |
+| Mean squares              | MSB and MSE                                   | Medium–Hard |
+| F-statistic               | Calculating the ANOVA test statistic          | Hard        |
+| Degrees of freedom        | Determining numerator and denominator df      | Medium–Hard |
+| Equal variance assumption | Assessing whether group variances are similar | Medium–Hard |
+| Equal sample sizes        | ANOVA with equal group sizes                  | Medium      |
+| Unequal sample sizes      | ANOVA with unequal group sizes                | Hard        |
+| ANOVA conclusions         | Using critical values or p-values             | Medium      |
+
+**Important skills:**
+
+- Calculate the grand mean.
+- Calculate SSB and SSW.
+- Calculate MSB and MSE.
+- Determine degrees of freedom.
+- Calculate the F-statistic.
+- Check the equal-standard-deviation assumption.
+- Select the correct critical F-value.
+- State the final conclusion in context.
+
+Very high priority
+
+Question 9 is worth 12 marks, making ANOVA the largest individual question in the practice final.
+
+## **PCA — Principal Component Analysis**
+
+**Lecture:** Week 13
+
+Limited examinable coverage
+
+The professor explicitly states that for PCA, you only need to understand and solve the relevant practice-exam question.
+
+You should focus on:
+
+| Topic                         | What you need to understand                       | Difficulty  |
+| ----------------------------- | ------------------------------------------------- | ----------- |
+| Principal components          | What PCs represent                                | Medium      |
+| First principal component     | Identifying the direction of greatest variance    | Medium      |
+| Eigenvalues                   | Understanding the variance represented by each PC | Medium      |
+| Explained variance            | Calculating the proportion explained              | Easy–Medium |
+| Cumulative explained variance | Adding explained variance across components       | Easy        |
+
+**Practice exam question:** Question 3 (III).
+
+You need to identify PC1 from a scatter plot and calculate the proportion of total variance explained by the first two principal components.
+
+Do not spend time learning the entire PCA chapter, including advanced SVD calculations, unless your professor provides additional instructions.
+
+# **3. Difficulty Assessment and Topic Priorities**
+
+Here is my overall assessment based on the lecture slides, problem sets, midterms and practice final.
+
+**Estimated topic difficulty distribution**
+
+**Easy**
+
+Foundational concepts
+
+Low difficulty
+
+- Random variable definitions
+- Basic PMF/PDF concepts
+- Basic expectation
+- Basic hypothesis terminology
+- Basic PCA explained variance
+
+**Medium**
+
+Moderate difficulty
+
+- Normal and binomial distributions
+- Poisson probabilities
+- Exponential distributions
+- Sample means and CLT
+- Basic confidence intervals
+- Regression interpretation
+- Basic ANOVA concepts
+
+**Hard**
+
+High difficulty
+
+- Joint and conditional PDFs
+- Conditional expectation and variance
+- Compound Poisson problems
+- MLE and consistency
+- Type II error calculations
+- ANOVA calculations
+- Multiple regression interpretation
+- Problems combining several distributions
+
+## **My recommended priority ranking**
+
+This ranking considers exam marks, recurring question patterns, conceptual difficulty and prerequisite importance.
+
+| Priority | Topic                                      | Reason                                             |
+| -------- | ------------------------------------------ | -------------------------------------------------- |
+| 1        | Common distributions and Poisson processes | Several substantial practice and midterm questions |
+| 2        | Sampling distributions and CLT             | Appears in multiple exam questions                 |
+| 3        | Parameter estimation                       | Direct 10-mark practice question                   |
+| 4        | Hypothesis testing                         | Direct 10-mark practice question                   |
+| 5        | ANOVA                                      | Largest individual question at 12 marks            |
+| 6        | Joint and conditional distributions        | Direct 10-mark practice question                   |
+| 7        | Regression                                 | Direct 8-mark practice question                    |
+| 8        | Variance and covariance                    | Foundational and recurring                         |
+| 9        | Random variables and CDFs                  | Foundational and used throughout                   |
+| 10       | PCA                                        | Only a limited practice-exam question              |
+
+This is not a reason to skip lower-ranked topics. The exam covers a broad range, and Question 1 can test concepts from several different weeks.
+
+# **4. Analysis of Previous Exams and Recurring Question Patterns**
+
+This is particularly important because your professor explicitly instructs you to review both midterms and attempt the practice exam.
+
+## **Midterm 1 analysis**
+
+**Main coverage:** Early probability and random-variable material.
+
+The supplied Midterm 1 and additional Midterm 1B questions cover:
+
+- True/False conceptual questions.
+- Descriptive statistics and data transformations.
+- Mean and standard deviation transformations.
+- PMF and PDF calculations.
+- Joint PMFs.
+- Marginal distributions.
+- Conditional probability.
+- CDF interpretation.
+- Probability calculations from discrete distributions.
+
+**Recurring patterns:**
+
+1. A conceptual question asking whether a statistical statement is true or false.
+2. A transformation question involving \\(Y=a+bX\\).
+3. A PMF/PDF question requiring normalization.
+4. A joint distribution question requiring marginal probabilities.
+5. A conditional probability question.
+6. A CDF question requiring probability calculations from jumps in the CDF.
+
+**What this tells us:** You need to be comfortable moving between different representations of probability distributions. Simply memorizing formulas will not be enough.
+
+## **Midterm 2 analysis**
+
+**Main coverage:** Common distributions, sampling distributions and related probability concepts.
+
+The supplied Midterm 2 contains:
+
+| Question | Topic                                                           |
+| -------- | --------------------------------------------------------------- |
+| Q1       | True/False: Poisson, exponential, chi-square and t-distribution |
+| Q2       | Expected value of a function of a normal variable               |
+| Q3       | Binomial approximations and Chebyshev's inequality              |
+| Q4       | Compound Poisson process                                        |
+| Q5       | Maximum of independent uniform random variables                 |
+| Q6       | Difference of independent normal variables                      |
+| Q7       | Minimum of exponential lifetimes and memorylessness             |
+| Q8       | Joint PDF, marginal PDF and covariance                          |
+| Q9       | Bonus: Poisson thinning                                         |
+
+**Recurring patterns:**
+
+- Recognizing which probability distribution applies.
+- Calculating expectations and variances.
+- Using independence.
+- Transforming random variables.
+- Finding maximums and minimums.
+- Applying the law of total expectation and total variance.
+- Combining several probability concepts into one problem.
+
+**Important observation:** Midterm 2 includes multi-step questions. For example, the maximum of independent uniform variables requires you to derive a CDF, differentiate it to obtain a PDF, and then calculate expectation and variance.
+
+This is a strong indication that you should practise complete problem-solving sequences rather than isolated formula exercises.
+
+## **Practice final analysis**
+
+The practice final is your most important reference for the actual examination.
+
+Here is what each question requires.
+
+| Question | Required abilities                                                                                   |
+| -------- | ---------------------------------------------------------------------------------------------------- |
+| Q1       | Recognize conceptual mistakes involving independence, units, hypothesis testing, regression and PDFs |
+| Q2       | Apply Chebyshev's inequality to an individual observation and a sample mean                          |
+| Q3       | Apply binomial approximations, interpret confidence intervals and solve a PCA question               |
+| Q4       | Compare confidence interval widths and solve exponential minimum/memorylessness problems             |
+| Q5       | Calculate Poisson arrival probabilities, conditional arrival counts and expected waiting times       |
+| Q6       | Work with normal distributions, sample means and binomial probabilities                              |
+| Q7       | Derive MLE and MME estimators and demonstrate consistency                                            |
+| Q8       | Derive a transformed variable's CDF and PDF and calculate an expectation                             |
+| Q9       | Perform a complete one-way ANOVA                                                                     |
+| Q10      | Interpret multiple regression output and calculate residuals and R-squared                           |
+| Q11      | Perform a hypothesis test and derive a Type II error probability                                     |
+| Q12      | Derive a conditional PDF and calculate a conditional probability                                     |
+
+### **Recurring patterns across all three exams**
+
+These are the skills I would expect you to become particularly comfortable with:
+
+1. **True/False reasoning:** Identify subtle incorrect statements about statistical properties.
+2. **Distribution recognition:** Determine which distribution applies from a word problem.
+3. **Show-your-work calculations:** Set up the correct mathematical expression before calculating.
+4. **Conditional probabilities:** Especially involving joint distributions and conditional PDFs.
+5. **Expectation and variance:** Calculate moments of random variables and functions.
+6. **Independence:** Use independence correctly to simplify calculations.
+7. **Statistical inference:** Know when to use Z, t and chi-square distributions.
+8. **Interpretation:** Explain what a numerical answer means in the context of a problem.
+
+## **What the marking schemes reveal**
+
+The solutions contain important marking information.
+
+Your professor awards marks for:
+
+- Identifying the correct method.
+- Writing the appropriate probability distribution.
+- Showing the correct formula.
+- Setting up the correct integration bounds.
+- Showing intermediate calculations.
+- Stating a conclusion in context.
+
+For example, the Midterm 2 compound Poisson question explicitly deducts marks for using an incorrect variance formula even when one numerical component is correct.
+
+**My recommendation:** Never rely on writing only the final numerical answer. Show the method, particularly for multi-step questions.
+
+# **5. Overall Course Material Volume**
+
+High volume
+
+STAT 271 is a relatively large course because it combines several areas of statistics that require different problem-solving methods.
+
+| Material                     | Quantity           |
+| ---------------------------- | ------------------ |
+| Main lecture topics          | Weeks 3–12         |
+| Additional PCA material      | 1 limited topic    |
+| Main lecture slide files     | 10+                |
+| Parameter estimation slides  | 1 separate file    |
+| Practice problem collections | 2                  |
+| Problem sets with solutions  | 13                 |
+| Midterm examinations         | 2, plus Midterm 1B |
+| Practice final               | 1                  |
+| Tutorial packages            | 10                 |
+
+## **My assessment of the workload**
+
+The course has three broad sections:
+
+**Section A: Probability foundations**
+
+Weeks 3–8
+
+- Random variables
+- Joint distributions
+- Expectation and variance
+- Common distributions
+- Poisson processes
+- Sampling distributions and CLT
+
+Large amount of foundational material. Several topics build directly on one another.
+
+**Section B: Statistical inference**
+
+Parameter Estimation and Week 10
+
+- MLE and MME
+- Unbiasedness and consistency
+- Confidence intervals
+- Hypothesis testing
+- Type I and Type II errors
+
+Requires understanding probability distributions before you can properly solve inference questions.
+
+**Section C: Statistical models**
+
+Weeks 11–12 and limited PCA
+
+- Linear regression
+- Multiple regression
+- ANOVA
+- PCA
+
+More self-contained, but requires learning new formulas and interpreting statistical results.
+
+**Overall conclusion:** This is a high-volume course with a mixture of conceptual understanding, formula recognition, mathematical calculations and interpretation.
+
+You should not approach it by simply reading all the lecture slides from beginning to end. You need to learn a concept, see a worked example, and then solve similar problems independently.
+
+# **6. Topic Dependencies and Learning Order**
+
+This is extremely important.
+
+Some topics cannot be learned properly without understanding earlier material. If you jump directly into hypothesis testing or regression without understanding probability distributions, you will struggle.
+
+Here is the dependency structure I recommend following.
+
+**STAT 271 learning dependency map**
+
+**1. Random variables, PMFs, PDFs and CDFs**
+
+Week 3 — Essential foundation
+
+**2. Joint distributions and conditional probability**
+
+Week 4
+
+**3. Expectation, variance and covariance**
+
+Week 5
+
+**4. Common probability distributions**
+
+Weeks 6–7
+
+**5. Sampling distributions and CLT**
+
+Week 8
+
+**6A. Parameter estimation**
+
+MLE, MME, consistency, CIs
+
+**6B. Hypothesis testing**
+
+Z-tests, t-tests, errors, power
+
+**7A. Regression**
+
+Week 11
+
+**7B. ANOVA**
+
+Week 12
+
+**8. PCA**
+
+Limited practice-exam coverage
+
+### **Particularly important dependencies**
+
+| If you want to learn...   | You must understand...                            |
+| ------------------------- | ------------------------------------------------- |
+| Conditional PDFs          | Joint and marginal PDFs                           |
+| Covariance                | Expectation and variance                          |
+| Compound Poisson          | Conditional expectation and total variance        |
+| Exponential waiting times | Exponential and Poisson distributions             |
+| CLT                       | Expected value, variance and independence         |
+| Confidence intervals      | Sampling distributions, Z, t and chi-square       |
+| MLE                       | Likelihood functions and differentiation          |
+| Hypothesis testing        | Sampling distributions and confidence intervals   |
+| Type II error             | Rejection regions and sampling distributions      |
+| ANOVA                     | Variance, sample means and F-distribution         |
+| Regression                | Means, variance, residuals and hypothesis testing |
+
+**Important scheduling implication:** Weeks 3–8 should be learned in a logical order. You can study regression and ANOVA somewhat independently once you have the basic statistical foundations.
+
+# **7. Assessment of Your Current Understanding and Knowledge Gaps**
+
+You indicated that you have not kept up with the course and want to start from zero.
+
+For planning purposes, I will assume that you currently have:
+
+Starting-point assumption
+
+- Limited familiarity with the course's terminology.
+- No reliable ability to identify which distribution a question requires.
+- Limited confidence solving problems independently.
+- Gaps in understanding how formulas connect to one another.
+- Limited experience with the newer material, particularly parameter estimation, hypothesis testing, regression and ANOVA.
+
+These are planning assumptions, not confirmed weaknesses. We will need practice questions to establish your actual ability.
+
+## **Knowledge gaps that need to be diagnosed**
+
+| Area                     | What we need to test                                                  |
+| ------------------------ | --------------------------------------------------------------------- |
+| Probability foundations  | Can you identify the correct probability model?                       |
+| Random variables         | Can you move between PMF, PDF and CDF?                                |
+| Joint distributions      | Can you find marginal and conditional distributions?                  |
+| Expectation and variance | Can you calculate them independently?                                 |
+| Distributions            | Can you identify and apply Binomial, Poisson, Normal and Exponential? |
+| Sampling                 | Can you apply the CLT and calculate sample mean probabilities?        |
+| Parameter estimation     | Can you derive an MLE and MME?                                        |
+| Confidence intervals     | Can you select and apply the correct distribution?                    |
+| Hypothesis testing       | Can you perform a complete test?                                      |
+| Regression               | Can you interpret regression output?                                  |
+| ANOVA                    | Can you calculate and interpret an F-statistic?                       |
+| PCA                      | Can you identify PC1 and explained variance?                          |
+
+## **How we should address these gaps**
+
+For each major topic, the learning process should be:
+
+1. Learn the concept from the beginning.
+2. Understand the terminology and notation.
+3. Learn the formulas and when they apply.
+4. Follow a professor-style worked example.
+5. Solve an easier problem independently.
+6. Solve a practice-set problem.
+7. Attempt a question resembling the final exam.
+8. Revisit mistakes until you can solve the question without assistance.
+
+I recommend not marking a topic as completed just because you understand the lecture explanation. It should only be considered learned when you can independently solve representative problems.
+
+# **8. Estimated Study Time Required**
+
+Considering the amount of content, your starting point and the upcoming examination, here is my estimate.
+
+**Estimated focused study requirement**
+
+# **32–38 hours**
+
+For STAT 271 alone, assuming you are starting with limited preparation.
+
+| Activity                             | Estimated hours |
+| ------------------------------------ | --------------- |
+| Learn Weeks 3–5                      | 5–6             |
+| Learn Weeks 6–8                      | 6–7             |
+| Learn parameter estimation           | 4–5             |
+| Learn hypothesis testing             | 3–4             |
+| Learn regression and ANOVA           | 4–5             |
+| Learn limited PCA coverage           | 0.5–1           |
+| Practice problems and midterm review | 4–5             |
+| Practice final and corrections       | 5–6             |
+| **Total**                            | **32–38**       |
+
+These are estimates, not guaranteed completion times. Some topics may take longer depending on your diagnostic results.
+
+## **Recommended distribution of study time**
+
+I would allocate the largest amount of practice time to:
+
+- Common distributions and sampling distributions.
+- Parameter estimation.
+- Hypothesis testing.
+- ANOVA.
+- Joint and conditional distributions.
+
+These are areas where understanding the method is more important than memorizing definitions.
+
+# **9. Most Important Course Materials to Use**
+
+You have provided a substantial amount of material. We should use it strategically rather than attempting every question in every problem set.
+
+| Material                     | Recommended use                        | Priority  |
+| ---------------------------- | -------------------------------------- | --------- |
+| Lecture slides Weeks 3–8     | Learn foundational concepts            | Essential |
+| Parameter Estimation slides  | Learn MLE, MME and CIs                 | Essential |
+| Week 10 slides               | Learn hypothesis testing               | Essential |
+| Week 11 slides               | Learn regression                       | Essential |
+| Week 12 slides               | Learn ANOVA                            | Essential |
+| Practice Problems Weeks 5–8  | Reinforce distributions and CLT        | Very high |
+| Practice Problems Weeks 9–13 | Reinforce later material               | Very high |
+| Problem Sets 1–8             | Foundational probability practice      | High      |
+| Problem Sets 9–10            | Estimation and testing practice        | Very high |
+| Problem Sets 11–12           | Regression and ANOVA practice          | Very high |
+| Problem Set 13               | Limited PCA preparation                | Targeted  |
+| Tutorials 1–10               | Additional worked problems             | High      |
+| Midterm 1                    | Early-course exam practice             | Essential |
+| Midterm 1B                   | Additional joint distribution practice | High      |
+| Midterm 2                    | Distribution and sampling practice     | Essential |
+| Practice final               | Final exam simulation                  | Essential |
+
+## **Specific materials I would prioritize**
+
+**First: Practice final examination**
+
+This should be attempted under timed conditions, preferably after you have learned the main examinable material.
+
+**Second: Both midterms**
+
+Review the original questions before looking at the solutions. Try to identify which method is needed independently.
+
+**Third: Problem Sets 6–12**
+
+These provide particularly relevant practice for distributions, sampling, estimation, hypothesis testing, regression and ANOVA.
+
+**Fourth: Lecture worked examples**
+
+Your professor specifically emphasizes worked examples from Weeks 7–12.
+
+**One outstanding verification:** The professor mentions an assignment due December 6. Your ZIP contains Problem Sets 1–13 with solutions, including PS13, but I cannot conclusively identify which file is the separately referenced assignment. We should verify that before deciding whether it needs a dedicated review session.
+
+# **10. Recommended Overall Strategy for STAT 271**
+
+Considering the December 16 examination, I recommend three distinct preparation phases.
+
+1. **Phase 1 — Build understanding**
+
+   December 6–10
+
+   Learn the foundational probability material, distributions, sampling and parameter estimation.
+
+   Goal: Understand the methods and be able to solve basic and intermediate problems independently.
+2. **Phase 2 — Complete remaining material**
+
+   December 11–13
+
+   Finish hypothesis testing, regression, ANOVA and PCA.
+
+   Begin mixing questions from different topics rather than studying each topic in isolation.
+
+   Goal: Become comfortable with all 12 practice-exam question types.
+3. **Phase 3 — Exam preparation**
+
+   December 14–16
+   - Complete the practice final.
+   - Review both midterms.
+   - Correct mistakes.
+   - Revisit weak topics.
+   - Practise formula selection.
+   - Review the permitted formula sheets.
+   - Attend the additional instructor help session if needed.
+
+   Goal: Be able to solve unfamiliar questions independently under time pressure.
+
+## **Professor's additional help opportunities**
+
+| Date                 | Opportunity                                 |
+| -------------------- | ------------------------------------------- |
+| Monday, December 7   | Regular office hours, 11 AM–12 PM, SC-P9323 |
+| Tuesday, December 15 | Extra Zoom office hours, 10–11 AM           |
+
+The December 15 session is particularly useful for asking targeted questions about problems you could not solve independently.
+
+# **11. Final Assessment**
+
+**STAT 271 overall course assessment**
+
+Course material volume
+
+High
+
+Mathematical difficulty
+
+Moderate–High
+
+Conceptual difficulty
+
+High
+
+Importance of practice
+
+Very high
+
+Importance of memorization
+
+Moderate
+
+Recommended study time\
+**32–38 hours**
+
+**My conclusion**
+
+STAT 271 requires a combination of foundational probability knowledge, distribution recognition, mathematical calculations and statistical interpretation.
+
+The biggest mistake would be spending too much time passively reading lecture slides and not enough time solving problems.
+
+Your preparation should emphasize learning the methods, practising representative questions and correcting mistakes.
+
+You have ten days until the examination. This is a substantial amount of material, but it can be approached systematically.
+
+**This analysis is ready to be combined with your other two course analyses when constructing your overall final-exam study schedule.**
+
+The key scheduling consideration is that STAT 271 takes place on December 16, after your CMPT 307 and CMPT 201 examinations. It therefore needs consistent preparation alongside those courses rather than being left entirely until December 15.
